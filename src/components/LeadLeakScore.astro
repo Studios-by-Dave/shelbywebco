@@ -33,9 +33,7 @@
         <span id="lls-pillar">Found</span>
         <span id="lls-step-label">Question 1 of 12</span>
       </div>
-      <div class="h-2 w-full overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" id="lls-progress-track">
-        <div id="lls-progress" class="h-full rounded-full bg-gradient-to-r from-brand-accent to-[#22d3ee] transition-all duration-300" style="width: 8.33%"></div>
-      </div>
+      <progress id="lls-progress" max="12" value="1" aria-label="Quiz progress"></progress>
     </div>
     <fieldset>
       <legend id="lls-question" class="font-heading text-2xl md:text-3xl font-bold text-white mb-6 leading-snug"></legend>
@@ -219,8 +217,7 @@
     const stepEl = $('lls-step-label');
     const questionEl = $('lls-question');
     const optionsEl = $('lls-options');
-    const progressEl = $('lls-progress');
-    const track = $('lls-progress-track');
+    const progressEl = $('lls-progress') as HTMLProgressElement | null;
     const nextBtn = $('lls-next') as HTMLButtonElement | null;
     const backBtn = $('lls-back') as HTMLButtonElement | null;
     if (!pillarEl || !stepEl || !questionEl || !optionsEl || !progressEl || !nextBtn || !backBtn) return;
@@ -228,9 +225,8 @@
     pillarEl.textContent = q.pillar;
     stepEl.textContent = `Question ${index + 1} of ${questions.length}`;
     questionEl.textContent = q.text;
-    const pct = Math.round(((index + 1) / questions.length) * 100);
-    progressEl.style.width = pct + '%';
-    track?.setAttribute('aria-valuenow', String(index + 1));
+    progressEl.max = questions.length;
+    progressEl.value = index + 1;
 
     optionsEl.replaceChildren();
     q.options.forEach((option) => {
@@ -344,7 +340,7 @@
       assumptionsEl.textContent = `Based on ${leads} leads/month, ${money(job)} average job, ${Math.round(fast * 100)}% answered within an hour, ${Math.round(close * 100)}% close rate, and your ${Math.round(recapture * 100)}% recapture estimate. Low/high uses a 5-point swing in close rate.`;
     }
 
-    const weakest = [...pillarData].sort((a, b) => a.score - b.score)[0];
+    const weakest = pillarData.toSorted((a, b) => a.score - b.score)[0];
     const step = nextSteps[weakest.key];
     const nextTitle = $('lls-next-title');
     const nextCopy = $('lls-next-copy');
@@ -409,3 +405,40 @@
     }
   });
 </script>
+
+<style is:global>
+  /*
+   * Native <progress>, fully custom-styled to keep the old lime → cyan quiz bar.
+   * appearance:none + border reset are required before custom styling; overflow:clip
+   * clips the fill to the track radius. Browser-targeted fill pseudo-elements must stay
+   * in separate rules (grouping -webkit- and -moz- invalidates them) and appear once each.
+   */
+  #lls-progress {
+    appearance: none;
+    border: 0 solid;
+    overflow: clip;
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  /* Let <progress> styling show through (WebKit/Blink) */
+  #lls-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  #lls-progress::-webkit-progress-value {
+    background: linear-gradient(to right, #84cc16, #22d3ee);
+    border-radius: 9999px;
+    transition: inline-size 300ms;
+  }
+
+  /* Firefox lays the fill out in layout and ignores the transition — harmless */
+  #lls-progress::-moz-progress-bar {
+    background: linear-gradient(to right, #84cc16, #22d3ee);
+    border-radius: 9999px;
+    transition: inline-size 300ms;
+  }
+</style>
