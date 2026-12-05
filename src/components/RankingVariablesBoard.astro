@@ -8,7 +8,7 @@ const groups = [
     label: 'The Technical Foundation',
     accent: 'from-lime-400 to-lime-600',
     ring: 'hover:border-lime-500/60',
-    badge: 'border-lime-500/40 bg-lime-500/10 text-lime-600',
+    badge: 'border-lime-500/40 bg-lime-500/10 text-lime-300',
     items: [
       {
         n: '01',
@@ -62,7 +62,7 @@ const groups = [
     label: 'On-Page & Performance',
     accent: 'from-cyan-400 to-cyan-600',
     ring: 'hover:border-cyan-400/60',
-    badge: 'border-cyan-400/40 bg-cyan-400/10 text-cyan-600',
+    badge: 'border-cyan-400/40 bg-cyan-400/10 text-cyan-300',
     items: [
       {
         n: '07',
@@ -80,7 +80,7 @@ const groups = [
     label: 'Local & Authority',
     accent: 'from-blue-400 to-blue-600',
     ring: 'hover:border-blue-400/60',
-    badge: 'border-blue-400/40 bg-blue-400/10 text-blue-600',
+    badge: 'border-blue-400/40 bg-blue-400/10 text-blue-300',
     items: [
       {
         n: '09',
@@ -111,10 +111,10 @@ const groups = [
           <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">{group.label}</h3>
           <span class="flex-1 h-px bg-slate-300/70"></span>
         </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class={`grid sm:grid-cols-2 gap-4 ${group.items.length === 2 ? 'lg:grid-cols-2 lg:max-w-[66.666%] lg:mx-auto' : 'lg:grid-cols-3'}`}>
           {group.items.map((item) => (
             <div
-              class={`relative bg-white/70 border border-slate-200 rounded-2xl p-5 transition-all duration-300 hover:bg-white hover:shadow-[0_12px_32px_rgba(0,0,0,0.10)] hover:-translate-y-0.5 ${group.ring}`}
+              class={`relative bg-[#1c1d26] border border-white/10 rounded-2xl p-5 transition-all duration-300 hover:bg-[#232430] hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 ${group.ring}`}
             >
               <div class="flex items-start gap-3 mb-2.5">
                 <span
@@ -122,7 +122,7 @@ const groups = [
                 >
                   {item.n}
                 </span>
-                <h4 class="text-brand-blue-dark font-bold text-sm md:text-base leading-snug pt-1">
+                <h4 class="text-white font-bold text-sm md:text-base leading-snug pt-1">
                   {item.titleHtml ? (
                     <>
                       <GlossaryTooltip client:load term={item.title} plain={item.plain} slug={item.slug} />
@@ -133,7 +133,7 @@ const groups = [
                   )}
                 </h4>
               </div>
-              <p class="text-slate-600 text-sm leading-relaxed">
+              <p class="text-white/85 text-sm leading-relaxed">
                 {item.descHtml ? (
                   <>
                     {item.desc}
