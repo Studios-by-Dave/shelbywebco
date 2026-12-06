@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import JobCostingCalculator from '../../components/JobCostingCalculator.astro';
+
+const faqItems = [
+  {
+    question: 'What is job costing, in plain terms?',
+    answer: 'Job costing is adding up everything a single job really costs you — labor, materials, subcontractors, and a share of your overhead — and comparing that with what the client pays. It tells you whether a job made money before the job is over, not after tax season.'
+  },
+  {
+    question: 'What is the difference between markup and margin?',
+    answer: 'Margin is profit divided by the selling price. Markup is profit divided by your cost. If a job costs $80,000 and you sell it for $100,000, your margin is 20% but your markup is 25%. Contractors often quote a markup and then assume it is a margin, which quietly gives away several points of profit.'
+  },
+  {
+    question: 'How is overhead allocated to one job?',
+    answer: 'The tool takes your monthly overhead (rent, insurance, vehicles, admin, software) and spreads it across the job based on how many weeks it runs. A six-week job carries about 1.4 months of overhead. That is an approximation, not accounting advice.'
+  },
+  {
+    question: 'What margin should a remodeling job have?',
+    answer: 'There is no single correct number, but a common planning target is 15% net margin, with 20%+ being strong. Many remodelers actually run in the single digits to low teens. Treat the benchmark as a rule of thumb, not a survey result, and talk to your accountant about your own numbers.'
+  },
+  {
+    question: 'Does this include change orders and callbacks?',
+    answer: 'Not automatically. Change orders, warranty callbacks, and rework eat margin, so the tool is most useful when you add your realistic hours rather than your best-case hours. If a job historically needs 10 extra hours, put them in.'
+  },
+  {
+    question: 'Is my data saved anywhere?',
+    answer: 'Your inputs are saved only in your own browser via localStorage so you can come back to them. Nothing is sent to us until you choose to submit the business email form, and the calculations all run in your browser.'
+  },
+  {
+    question: 'Who is this tool for?',
+    answer: 'Owners and managers of home remodeling companies, kitchen and bath remodelers, and remodeler-general contractors, roughly 5–50 employees. It works for any project where you know your hours, material costs, and contract price.'
+  }
+];
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': 'https://www.shelbywebco.com/tools/job-costing-calculator/',
+  'url': 'https://www.shelbywebco.com/tools/job-costing-calculator/',
+  'name': 'Remodeling Job Costing & Profit Margin Calculator',
+  'description': 'Free job costing calculator for remodeling business owners. Enter labor, materials, subs, overhead and contract price to see net margin, markup and break-even price.',
+  'inLanguage': 'en-US',
+  'isPartOf': { '@id': 'https://www.shelbywebco.com/#website' },
+  'publisher': { '@id': 'https://www.shelbywebco.com/#localbusiness' }
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': faqItems.map((item) => ({
+    '@type': 'Question',
+    'name': item.question,
+    'acceptedAnswer': { '@type': 'Answer', 'text': item.answer }
+  }))
+};
+---
+
+<BaseLayout
+  title="Remodeling Job Costing & Profit Margin Calculator | Shelby Web Co."
+  description="Free job costing calculator for remodeling business owners. Add labor, materials, subs and overhead to see your real net margin, markup and break-even price."
+  bgVariant="blue"
+>
+  <JsonLd data={[webPageSchema, faqSchema]} />
+
+  <!-- Hero -->
+  <section class="pt-14 pb-10 px-4 sm:pt-20" data-animate>
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-flex items-center space-x-2 rounded-full py-1.5 px-4 mb-6 bg-white/10 border border-white/20 backdrop-blur">
+        <span class="flex h-2 w-2 rounded-full bg-brand-accent animate-pulse shadow-[0_0_8px_rgba(132,204,22,0.8)]"></span>
+        <span class="text-white font-bold text-sm tracking-wide">FREE TOOL · FOR REMODELING BUSINESS OWNERS</span>
+      </span>
+      <h1 class="font-heading text-[3rem] sm:text-[clamp(3rem,6.5vw,4.75rem)] lg:text-[4.75rem] font-black mb-5 leading-[1.05] tracking-tight text-white">
+        Job Costing &amp; <span class="text-brand-accent">Profit Margin</span> Calculator
+      </h1>
+      <p class="text-lg md:text-xl text-white/75 leading-relaxed max-w-2xl mx-auto">
+        Price a job like a business owner, not a bidder. Add labor, materials, subs, and overhead to see what the job actually makes you — including the markup vs. margin trap that quietly erases profit.
+      </p>
+      <p class="text-white/80 text-sm flex items-center justify-center gap-1.5 mt-5">
+        <span class="text-brand-accent leading-none">★★★★★</span>
+        5.0 on Google · CompTIA A+ Certified · Local to Shelby
+      </p>
+    </div>
+  </section>
+
+  <!-- Tool -->
+  <section id="job-costing-tool" class="px-4 pb-8">
+    <div class="max-w-6xl mx-auto">
+      <JobCostingCalculator />
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-14 px-4" data-animate aria-labelledby="how-heading">
+    <div class="max-w-5xl mx-auto">
+      <p class="text-brand-accent text-label uppercase tracking-widest mb-4 text-center">✦ How This Works</p>
+      <h2 id="how-heading" class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-6 text-center leading-tight">
+        Every Dollar In, Every Dollar Out
+      </h2>
+      <p class="text-white/75 text-body-lg leading-relaxed max-w-3xl mx-auto text-center mb-10">
+        A profitable contract price is not the same as a profitable job. This tool separates the three piles of money that decide the outcome.
+      </p>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-brand-accent/25 bg-white/[0.03] p-6">
+          <p class="text-brand-accent text-xs font-bold uppercase tracking-widest mb-2">1. Direct costs</p>
+          <h3 class="font-heading text-xl font-bold text-white mb-3">What the job consumes</h3>
+          <p class="text-white/75 leading-relaxed">Labor hours by role, materials, and subcontractor bids. These are the costs you can point at on a receipt or a time card.</p>
+        </div>
+        <div class="rounded-2xl border border-[#22d3ee]/25 bg-white/[0.03] p-6">
+          <p class="text-[#22d3ee] text-xs font-bold uppercase tracking-widest mb-2">2. Overhead</p>
+          <h3 class="font-heading text-xl font-bold text-white mb-3">What it costs to exist</h3>
+          <p class="text-white/75 leading-relaxed">Rent, insurance, trucks, admin, and software, spread across the job by duration. If you ignore this, every job looks profitable.</p>
+        </div>
+        <div class="rounded-2xl border border-[#f4c95d]/25 bg-white/[0.03] p-6">
+          <p class="text-[#f4c95d] text-xs font-bold uppercase tracking-widest mb-2">3. Margin</p>
+          <h3 class="font-heading text-xl font-bold text-white mb-3">What you actually keep</h3>
+          <p class="text-white/75 leading-relaxed">Profit as a percentage of the contract price. Under 15% is fragile: one callback or change order can wipe it out.</p>
+        </div>
+      </div>
+      <div class="mt-10 rounded-2xl border border-white/10 bg-[#1c1d26] p-6 sm:p-8 max-w-3xl mx-auto">
+        <h3 class="font-heading text-xl font-bold text-white mb-3">Markup is not margin</h3>
+        <p class="text-white/75 leading-relaxed">
+          Say a job costs you <span class="font-semibold text-white">$80,000</span> and you add a <span class="font-semibold text-white">25% markup</span>. You sell it for $100,000. Your markup is 25%, but your margin is only <span class="font-semibold text-brand-accent">20%</span> — because margin divides by the price, not the cost. Quote a 25% “margin” as markup and you hand the difference to the client. The calculator shows both numbers so the gap is impossible to miss.
+        </p>
+      </div>
+      <p class="text-white/55 text-sm text-center mt-7 max-w-2xl mx-auto">
+        Benchmarks are planning rules of thumb, not survey results, and this is not accounting, tax, or legal advice. Confirm your margins with your accountant.
+      </p>
+    </div>
+  </section>
+
+  <FaqSection items={faqItems} heading="Job Costing Calculator FAQs" />
+
+  <!-- Next steps -->
+  <section class="py-16 px-4" data-animate>
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-5">Want the Numbers to Look Better on Paper?</h2>
+      <p class="text-body-lg text-white/80 mb-8">
+        If your margins are thin, the website is often leaking leads before the bid even gets seen. The free audit shows what Google and homeowners actually find. If fixes are needed, the path is simple: $197 report (credited toward setup), $597 setup, then a monthly plan from $297/month.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/promotions/free-seo-audit/" class="cta-glow-shine inline-flex items-center justify-center rounded-full bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] px-8 py-4 font-bold text-black border border-white/20 transition-all duration-300 hover:-translate-y-[1px]">Get My Free SEO Audit</a>
+        <a href="/pricing/" class="rounded-full border border-white/30 bg-white/5 px-8 py-4 font-semibold text-white transition-all hover:bg-white/10 hover:border-white/50">See Pricing →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

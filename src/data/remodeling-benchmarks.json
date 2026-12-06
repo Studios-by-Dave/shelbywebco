@@ -1,0 +1,25 @@
+{
+  "updated": "2026-12-06",
+  "note": "Configurable rules of thumb for residential remodeling businesses. Edit this file and every tool that reads it updates. These are planning benchmarks, not promises or survey results.",
+  "netProfitMargin": {
+    "typicalLow": 5,
+    "typicalHigh": 12,
+    "target": 15,
+    "strong": 20
+  },
+  "grossProfitMargin": {
+    "typicalLow": 25,
+    "typicalHigh": 35
+  },
+  "overheadWeeksPerMonth": 4.333,
+  "sources": [
+    {
+      "name": "NAHB Remodelers",
+      "url": "https://www.nahb.org/"
+    },
+    {
+      "name": "Remodeling Magazine",
+      "url": "https://www.remodelingmagazine.com/"
+    }
+  ]
+}

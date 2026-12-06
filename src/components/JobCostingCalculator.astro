@@ -1,0 +1,676 @@
+---
+/**
+ * JobCostingCalculator — Tool 1 for remodeling business owners.
+ *
+ * Fully client-side. Inputs are saved to localStorage; no backend is needed.
+ * Lead capture reuses the site's existing Web3Forms pattern (the same one the
+ * Lead Leak Score uses) and tags the lead so it can be routed to HubSpot or
+ * another CRM later. Benchmark values come from
+ * src/data/remodeling-benchmarks.json so they can be updated in one place.
+ */
+import benchmarks from '../data/remodeling-benchmarks.json';
+
+const laborRoles = [
+  { key: 'lead', label: 'Lead carpenter', hours: 120, rate: 45 },
+  { key: 'apprentice', label: 'Apprentice / helper', hours: 160, rate: 25 },
+  { key: 'electrician', label: 'Sub electrician', hours: 20, rate: 85 },
+  { key: 'plumber', label: 'Sub plumber', hours: 16, rate: 90 }
+];
+
+const materials = [
+  { key: 'cabinets', label: 'Cabinets', value: 8000 },
+  { key: 'countertops', label: 'Countertops', value: 3500 },
+  { key: 'fixtures', label: 'Fixtures', value: 1800 },
+  { key: 'tile', label: 'Tile', value: 1200 },
+  { key: 'misc', label: 'Misc. materials', value: 900 }
+];
+---
+
+<div
+  id="jc-app"
+  class="rounded-3xl border border-white/15 bg-white/[0.04] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-8"
+>
+  <script type="application/json" id="jc-benchmarks" set:html={JSON.stringify(benchmarks)}></script>
+
+  <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
+    <!-- ============ INPUTS ============ -->
+    <div class="min-w-0">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-brand-accent text-xs font-bold uppercase tracking-widest mb-1">Your numbers</p>
+          <h2 class="font-heading text-2xl font-black text-white sm:text-3xl">Price the job. See the real margin.</h2>
+        </div>
+        <span id="jc-saved" class="text-xs font-semibold text-brand-accent/80" role="status"></span>
+      </div>
+
+      <!-- Contract + overhead -->
+      <fieldset class="rounded-2xl border border-white/10 bg-[#1c1d26] p-5 mb-4">
+        <legend class="px-1 font-heading text-lg font-bold text-white">Job basics</legend>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-white/80">Client contract price</span>
+            <span class="relative block">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/45">$</span>
+              <input data-jc="contract" type="number" min="0" step="100" value="55000" inputmode="decimal" class="jc-input !pl-7" />
+            </span>
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-white/80">Job duration (weeks)</span>
+            <input data-jc="weeks" type="number" min="0" step="0.5" value="6" inputmode="decimal" class="jc-input" />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-white/80">Monthly overhead</span>
+            <span class="relative block">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/45">$</span>
+              <input data-jc="overhead" type="number" min="0" step="100" value="8500" inputmode="decimal" class="jc-input !pl-7" />
+            </span>
+            <span class="mt-1 block text-xs text-white/45">Rent, insurance, trucks, admin</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Labor -->
+      <fieldset class="rounded-2xl border border-white/10 bg-[#1c1d26] p-5 mb-4">
+        <legend class="px-1 font-heading text-lg font-bold text-white">Labor</legend>
+        <p class="mb-3 text-xs text-white/50">Hours on this job and the rate for each role. Use your loaded rate if you include taxes and benefits.</p>
+        <div class="space-y-3">
+          {laborRoles.map((role) => (
+            <div class="grid grid-cols-[minmax(0,1fr)_6.5rem_6.5rem] items-end gap-2 sm:gap-3">
+              <span class="min-w-0 truncate pb-3 text-sm font-semibold text-white/85">{role.label}</span>
+              <label class="block">
+                <span class="mb-1 block text-[0.7rem] font-semibold uppercase tracking-wider text-white/45">Hours</span>
+                <input data-jc={`labor-${role.key}-h`} type="number" min="0" step="0.5" value={role.hours} inputmode="decimal" class="jc-input" />
+              </label>
+              <label class="block">
+                <span class="mb-1 block text-[0.7rem] font-semibold uppercase tracking-wider text-white/45">$/hr</span>
+                <input data-jc={`labor-${role.key}-r`} type="number" min="0" step="1" value={role.rate} inputmode="decimal" class="jc-input" />
+              </label>
+            </div>
+          ))}
+        </div>
+      </fieldset>
+
+      <!-- Materials + subs -->
+      <fieldset class="rounded-2xl border border-white/10 bg-[#1c1d26] p-5">
+        <legend class="px-1 font-heading text-lg font-bold text-white">Materials &amp; subcontractors</legend>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {materials.map((item) => (
+            <label class="block">
+              <span class="mb-1.5 block text-sm font-semibold text-white/80">{item.label}</span>
+              <span class="relative block">
+                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/45">$</span>
+                <input data-jc={`mat-${item.key}`} type="number" min="0" step="50" value={item.value} inputmode="decimal" class="jc-input !pl-7" />
+              </span>
+            </label>
+          ))}
+          <label class="block sm:col-span-2">
+            <span class="mb-1.5 block text-sm font-semibold text-white/80">Subcontractor bids (all other trades)</span>
+            <span class="relative block">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/45">$</span>
+              <input data-jc="subs" type="number" min="0" step="100" value="4500" inputmode="decimal" class="jc-input !pl-7" />
+            </span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- ============ RESULTS ============ -->
+    <aside class="min-w-0 lg:sticky lg:top-24 lg:self-start" aria-live="polite">
+      <div class="rounded-3xl border border-white/15 bg-[#111214] p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.10),0_20px_40px_rgba(8,9,15,0.45)]">
+        <p class="text-xs font-bold uppercase tracking-widest text-white/50">Net profit margin</p>
+        <p id="jc-margin" class="font-nav text-[3rem] font-black leading-none text-brand-accent">--%</p>
+        <p id="jc-profit" class="mt-2 text-sm font-semibold text-white/80"></p>
+
+        <div id="jc-flag" class="mt-4 rounded-xl border px-4 py-3 text-sm font-semibold" role="status"></div>
+
+        <dl class="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm">
+          <div class="flex items-baseline justify-between gap-3">
+            <dt class="text-white/55">Direct costs</dt>
+            <dd id="jc-direct" class="font-semibold text-white">--</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-3">
+            <dt class="text-white/55">Overhead for this job</dt>
+            <dd id="jc-overhead-alloc" class="font-semibold text-white">--</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-3">
+            <dt class="text-white/55">Total cost</dt>
+            <dd id="jc-total" class="font-semibold text-white">--</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-3">
+            <dt class="text-white/55">Markup on cost</dt>
+            <dd id="jc-markup" class="font-semibold text-white">--</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-3">
+            <dt class="text-white/55">Break-even price</dt>
+            <dd id="jc-breakeven" class="font-semibold text-white">--</dd>
+          </div>
+        </dl>
+
+        <p class="mt-4 rounded-xl bg-white/[0.04] px-4 py-3 text-xs leading-relaxed text-white/60">
+          <strong class="text-white/85">Margin vs. markup:</strong> margin is profit ÷ price; markup is profit ÷ cost. A 20% margin is a 25% markup.
+        </p>
+
+        <div class="mt-4">
+          <p class="mb-2 text-xs font-bold uppercase tracking-widest text-white/50">Against a typical remodeler</p>
+          <div class="relative h-3 w-full overflow-hidden rounded-full bg-white/10">
+            <div id="jc-band" class="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#f4c95d]/40 via-brand-accent/40 to-brand-accent/60"></div>
+            <div id="jc-marker" class="absolute -top-1 h-5 w-1.5 -translate-x-1/2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"></div>
+          </div>
+          <p id="jc-benchmark-text" class="mt-2 text-xs leading-relaxed text-white/55"></p>
+        </div>
+      </div>
+
+      <!-- What-if -->
+      <div class="mt-4 rounded-3xl border border-white/10 bg-[#1c1d26] p-5">
+        <p class="mb-3 font-heading text-base font-bold text-white">What if…</p>
+        <label class="block">
+          <span class="flex items-center justify-between text-xs font-semibold text-white/70">
+            Labor hours <span id="jc-whatif-labor-label" class="text-brand-accent">no change</span>
+          </span>
+          <input id="jc-whatif-labor" type="range" min="-50" max="50" step="5" value="0" class="mt-2 w-full accent-brand-accent" />
+        </label>
+        <label class="mt-4 block">
+          <span class="flex items-center justify-between text-xs font-semibold text-white/70">
+            Material costs <span id="jc-whatif-material-label" class="text-brand-accent">no change</span>
+          </span>
+          <input id="jc-whatif-material" type="range" min="-30" max="30" step="5" value="0" class="mt-2 w-full accent-brand-accent" />
+        </label>
+        <p id="jc-whatif-readout" class="mt-4 text-xs leading-relaxed text-white/60"></p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============ LEAD GATE ============ -->
+  <section id="jc-gate" class="mt-8">
+    <div id="jc-gate-locked" class="rounded-3xl border border-[#f3db70]/40 bg-white/[0.05] p-6 sm:p-8">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#f3db70]/50 bg-[#f3db70]/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#f3db70]">
+            Free results above · full report below
+          </span>
+          <h2 class="mt-4 font-heading text-2xl font-black text-white sm:text-3xl">Get the full cost breakdown and benchmark report.</h2>
+          <p class="mt-3 text-sm leading-relaxed text-white/70">
+            Your margin and red flags are free. Enter a business email to unlock the line-item breakdown you can print or save as PDF, plus how your margin compares with other remodelers.
+          </p>
+          <ul class="mt-4 space-y-2 text-sm text-white/75">
+            <li class="flex gap-2"><span class="text-brand-accent">✓</span> Full labor, material, sub and overhead breakdown</li>
+            <li class="flex gap-2"><span class="text-brand-accent">✓</span> Markup vs. margin worksheet</li>
+            <li class="flex gap-2"><span class="text-brand-accent">✓</span> Benchmark notes and a 30-minute review option</li>
+          </ul>
+        </div>
+        <form id="jc-form" class="space-y-3" novalidate>
+          <input type="hidden" name="subject" value="New Job Costing Tool submission — Shelby Web Co" />
+          <input type="hidden" name="segment" value="Job Costing Tool - Business Owner" />
+          <input type="hidden" name="margin" id="jc-field-margin" value="" />
+          <input type="hidden" name="profit" id="jc-field-profit" value="" />
+          <input type="hidden" name="costs" id="jc-field-costs" value="" />
+          <label class="block">
+            <span class="mb-1 block text-xs font-semibold uppercase tracking-wider text-white/55">Company name</span>
+            <input name="company" required autocomplete="organization" class="jc-lead-input" placeholder="Shelby Kitchen & Bath" />
+          </label>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="block">
+              <span class="mb-1 block text-xs font-semibold uppercase tracking-wider text-white/55">Your role</span>
+              <select name="role" class="jc-lead-input">
+                <option>Owner</option>
+                <option>General Manager</option>
+                <option>Project Manager</option>
+                <option>Office / Admin</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-1 block text-xs font-semibold uppercase tracking-wider text-white/55">Company size</span>
+              <select name="company_size" class="jc-lead-input">
+                <option>Just me</option>
+                <option>2–5</option>
+                <option>6–15</option>
+                <option>16–50</option>
+                <option>50+</option>
+              </select>
+            </label>
+          </div>
+          <label class="block">
+            <span class="mb-1 block text-xs font-semibold uppercase tracking-wider text-white/55">Business email</span>
+            <input name="email" type="email" required autocomplete="email" class="jc-lead-input" placeholder="you@yourcompany.com" />
+          </label>
+          <p id="jc-email-error" class="hidden text-xs font-semibold text-red-400" role="alert">Use your business email, not a free provider (Gmail, Yahoo, etc.).</p>
+          <button id="jc-submit" type="submit" class="cta-glow-shine w-full rounded-xl border border-white/20 bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] px-6 py-3.5 font-bold text-black transition-all hover:-translate-y-[1px] disabled:opacity-60">
+            Unlock my full breakdown →
+          </button>
+          <p id="jc-form-status" class="min-h-5 text-sm text-[#22d3ee]" role="status"></p>
+          <p class="text-xs text-white/45">We use your details only to send this breakdown and follow up. No spam, no list-sharing.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Unlocked -->
+    <div id="jc-unlocked" hidden>
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-heading text-2xl font-black text-white">Your full breakdown</h2>
+        <div class="flex flex-wrap gap-2">
+          <button id="jc-print" type="button" class="rounded-full border border-white/25 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">Print / Save as PDF</button>
+          <a id="jc-booking" href="https://calendly.com/shelbywebco/30min" target="_blank" rel="noopener" class="rounded-full border border-brand-accent/50 bg-brand-accent/10 px-5 py-2.5 text-sm font-semibold text-brand-accent transition-colors hover:bg-brand-accent/20">Book a 30-min review →</a>
+        </div>
+      </div>
+      <div id="jc-breakdown" class="rounded-3xl border border-white/15 bg-[#111214] p-6 sm:p-8"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // TODO: set PUBLIC_WEB3FORMS_ACCESS_KEY in your environment, or replace the
+  // placeholder below with your Web3Forms access key. Do not commit a real key.
+  const WEB3FORMS_ACCESS_KEY =
+    (import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY as string | undefined) ||
+    'TODO_REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
+
+  const STORAGE_KEY = 'shelby_job_costing_v1';
+  const UNLOCK_KEY = 'shelby_job_costing_unlocked_v1';
+
+  type Benchmarks = {
+    netProfitMargin: { typicalLow: number; typicalHigh: number; target: number; strong: number };
+    overheadWeeksPerMonth: number;
+    sources: Array<{ name: string; url: string }>;
+  };
+
+  const $ = (id: string) => document.getElementById(id) as HTMLElement | null;
+
+  const benchmarksEl = $('jc-benchmarks');
+  const benchmarks: Benchmarks = benchmarksEl
+    ? JSON.parse(benchmarksEl.textContent || '{}')
+    : { netProfitMargin: { typicalLow: 5, typicalHigh: 12, target: 15, strong: 20 }, overheadWeeksPerMonth: 4.333, sources: [] };
+
+  const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('[data-jc]'));
+  const inputByKey = new Map(inputs.map((input) => [input.dataset.jc as string, input]));
+
+  function num(key: string): number {
+    const value = Number(inputByKey.get(key)?.value);
+    return Number.isFinite(value) && value >= 0 ? value : 0;
+  }
+
+  function money(value: number): string {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
+  }
+
+  function pct(value: number): string {
+    return `${value.toFixed(1)}%`;
+  }
+
+  const laborSlider = $('jc-whatif-labor') as HTMLInputElement | null;
+  const materialSlider = $('jc-whatif-material') as HTMLInputElement | null;
+
+  type Totals = {
+    labor: number;
+    materials: number;
+    subs: number;
+    direct: number;
+    overhead: number;
+    totalCost: number;
+    contract: number;
+    profit: number;
+    margin: number;
+    markup: number;
+    breakEvenMarkup: number;
+    targetPrice: number;
+  };
+
+  function compute(applyWhatIf = true): Totals {
+    const laborBase =
+      num('labor-lead-h') * num('labor-lead-r') +
+      num('labor-apprentice-h') * num('labor-apprentice-r') +
+      num('labor-electrician-h') * num('labor-electrician-r') +
+      num('labor-plumber-h') * num('labor-plumber-r');
+    const materialsBase =
+      num('mat-cabinets') + num('mat-countertops') + num('mat-fixtures') + num('mat-tile') + num('mat-misc');
+
+    const laborFactor = applyWhatIf && laborSlider ? 1 + Number(laborSlider.value) / 100 : 1;
+    const materialFactor = applyWhatIf && materialSlider ? 1 + Number(materialSlider.value) / 100 : 1;
+
+    const labor = laborBase * laborFactor;
+    const materials = materialsBase * materialFactor;
+    const subs = num('subs');
+    const direct = labor + materials + subs;
+    const weeks = num('weeks');
+    const overhead = num('overhead') * (weeks / benchmarks.overheadWeeksPerMonth);
+    const totalCost = direct + overhead;
+    const contract = num('contract');
+    const profit = contract - totalCost;
+    const margin = contract > 0 ? (profit / contract) * 100 : 0;
+    const markup = totalCost > 0 ? (profit / totalCost) * 100 : 0;
+    const breakEvenMarkup = direct > 0 ? (totalCost / direct - 1) * 100 : 0;
+    const targetPrice = totalCost / (1 - benchmarks.netProfitMargin.target / 100);
+
+    return { labor, materials, subs, direct, overhead, totalCost, contract, profit, margin, markup, breakEvenMarkup, targetPrice };
+  }
+
+  function render() {
+    const base = compute(false);
+    const adjusted = compute(true);
+    const t = adjusted;
+
+    const marginEl = $('jc-margin');
+    if (marginEl) {
+      marginEl.textContent = pct(t.margin);
+      marginEl.className = `font-nav text-[3rem] font-black leading-none ${t.margin < 0 ? 'text-red-400' : t.margin < benchmarks.netProfitMargin.target ? 'text-[#f4c95d]' : 'text-brand-accent'}`;
+    }
+    const profitEl = $('jc-profit');
+    if (profitEl) profitEl.textContent = `${money(t.profit)} ${t.profit >= 0 ? 'profit' : 'loss'} on a ${money(t.contract)} contract`;
+
+    const flag = $('jc-flag');
+    if (flag) {
+      if (t.contract <= 0) {
+        flag.className = 'mt-4 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-white/70';
+        flag.textContent = 'Enter a contract price to see your margin.';
+      } else if (t.margin < 0) {
+        flag.className = 'mt-4 rounded-xl border border-red-400/50 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-300';
+        flag.textContent = `Red flag: this job loses ${money(Math.abs(t.profit))} as priced. Raise the price or cut costs before you sign.`;
+      } else if (t.margin < benchmarks.netProfitMargin.target) {
+        flag.className = 'mt-4 rounded-xl border border-[#f4c95d]/50 bg-[#f4c95d]/10 px-4 py-3 text-sm font-semibold text-[#f4c95d]';
+        flag.textContent = `Red flag: ${pct(t.margin)} is below the ${benchmarks.netProfitMargin.target}% planning target. One callback or change order can erase it.`;
+      } else if (t.margin < benchmarks.netProfitMargin.strong) {
+        flag.className = 'mt-4 rounded-xl border border-brand-accent/40 bg-brand-accent/10 px-4 py-3 text-sm font-semibold text-brand-accent';
+        flag.textContent = `Solid: ${pct(t.margin)} clears the ${benchmarks.netProfitMargin.target}% target. Protect it with tight change orders.`;
+      } else {
+        flag.className = 'mt-4 rounded-xl border border-brand-accent/50 bg-brand-accent/15 px-4 py-3 text-sm font-semibold text-brand-accent';
+        flag.textContent = `Strong: ${pct(t.margin)} is in the top band. Double-check your hours are realistic.`;
+      }
+    }
+
+    const set = (id: string, text: string) => { const el = $(id); if (el) el.textContent = text; };
+    set('jc-direct', money(t.direct));
+    set('jc-overhead-alloc', money(t.overhead));
+    set('jc-total', money(t.totalCost));
+    set('jc-markup', pct(t.markup));
+    set('jc-breakeven', money(t.totalCost));
+
+    // Benchmark band: typical range starts at 0 and ends at the strong mark.
+    const maxScale = Math.max(benchmarks.netProfitMargin.strong * 1.5, 30);
+    const band = $('jc-band');
+    if (band) {
+      band.style.left = '0%';
+      band.style.width = `${Math.min(100, (benchmarks.netProfitMargin.strong / maxScale) * 100)}%`;
+    }
+    const marker = $('jc-marker');
+    if (marker) {
+      marker.style.left = `${Math.max(0, Math.min(100, (Math.max(0, t.margin) / maxScale) * 100))}%`;
+    }
+    set('jc-benchmark-text', `Typical remodeler net margin runs about ${benchmarks.netProfitMargin.typicalLow}–${benchmarks.netProfitMargin.typicalHigh}%; ${benchmarks.netProfitMargin.target}% is a healthy target and ${benchmarks.netProfitMargin.strong}%+ is strong. Your marker: ${pct(t.margin)}.`);
+
+    // What-if readout
+    const laborLabel = $('jc-whatif-labor-label');
+    const materialLabel = $('jc-whatif-material-label');
+    const laborValue = laborSlider ? Number(laborSlider.value) : 0;
+    const materialValue = materialSlider ? Number(materialSlider.value) : 0;
+    if (laborLabel) laborLabel.textContent = laborValue === 0 ? 'no change' : `${laborValue > 0 ? '+' : ''}${laborValue}%`;
+    if (materialLabel) materialLabel.textContent = materialValue === 0 ? 'no change' : `${materialValue > 0 ? '+' : ''}${materialValue}%`;
+    set('jc-whatif-readout', laborValue === 0 && materialValue === 0
+      ? `Base margin is ${pct(base.margin)}. Move a slider to see how hours and material swings change it.`
+      : `With these assumptions the margin moves from ${pct(base.margin)} to ${pct(t.margin)} (${t.margin >= base.margin ? '+' : ''}${(t.margin - base.margin).toFixed(1)} points).`);
+
+    // Hidden fields for the lead form
+    const marginField = $('jc-field-margin') as HTMLInputElement | null;
+    const profitField = $('jc-field-profit') as HTMLInputElement | null;
+    const costsField = $('jc-field-costs') as HTMLInputElement | null;
+    if (marginField) marginField.value = pct(base.margin);
+    if (profitField) profitField.value = money(base.profit);
+    if (costsField) costsField.value = `direct ${money(base.direct)}, overhead ${money(base.overhead)}, total ${money(base.totalCost)}`;
+
+    // Refresh the unlocked breakdown if it is open
+    const unlocked = $('jc-unlocked');
+    if (unlocked && !unlocked.hidden) renderBreakdown(base, t);
+
+    save();
+  }
+
+  function renderBreakdown(base: Totals, adjusted: Totals) {
+    const area = $('jc-breakdown');
+    if (!area) return;
+
+    const rows: Array<[string, string]> = [
+      ['Lead carpenter', money(num('labor-lead-h') * num('labor-lead-r'))],
+      ['Apprentice / helper', money(num('labor-apprentice-h') * num('labor-apprentice-r'))],
+      ['Sub electrician', money(num('labor-electrician-h') * num('labor-electrician-r'))],
+      ['Sub plumber', money(num('labor-plumber-h') * num('labor-plumber-r'))],
+      ['Materials', money(base.materials)],
+      ['Subcontractor bids', money(base.subs)],
+      ['Overhead allocated', money(base.overhead)]
+    ];
+
+    area.replaceChildren();
+
+    const heading = document.createElement('div');
+    heading.className = 'mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-5';
+    heading.innerHTML = `
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-accent">Job costing report</p>
+        <p class="mt-1 font-heading text-2xl font-black text-white">${money(base.contract)} contract · ${pct(base.margin)} margin</p>
+      </div>
+      <p class="text-xs text-white/45">Prepared ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>`;
+
+    const table = document.createElement('thead');
+    const tbody = document.createElement('tbody');
+    rows.forEach(([label, value]) => {
+      const tr = document.createElement('tr');
+      tr.className = 'border-b border-white/5';
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.className = 'py-2 text-left text-sm font-medium text-white/65';
+      th.textContent = label;
+      const td = document.createElement('td');
+      td.className = 'py-2 text-right text-sm font-semibold text-white';
+      td.textContent = value;
+      tr.append(th, td);
+      tbody.appendChild(tr);
+    });
+    const totalRow = document.createElement('tr');
+    totalRow.className = 'border-t border-white/20';
+    totalRow.innerHTML = `<th scope="row" class="pt-3 text-left text-sm font-bold text-white">Total cost</th><td class="pt-3 text-right text-sm font-bold text-white">${money(base.totalCost)}</td>`;
+    tbody.appendChild(totalRow);
+    const profitRow = document.createElement('tr');
+    profitRow.innerHTML = `<th scope="row" class="py-2 text-left text-sm font-bold text-white">Profit</th><td class="py-2 text-right text-sm font-bold ${base.profit >= 0 ? 'text-brand-accent' : 'text-red-400'}">${money(base.profit)}</td>`;
+    tbody.appendChild(profitRow);
+
+    const wrapper = document.createElement('table');
+    wrapper.className = 'w-full';
+    wrapper.append(table, tbody);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid gap-2 sm:grid-cols-2 lg:grid-cols-4 mt-6';
+    const stats: Array<[string, string]> = [
+      ['Net margin', pct(base.margin)],
+      ['Markup on cost', pct(base.markup)],
+      ['Break-even markup', pct(base.breakEvenMarkup)],
+      [`Price for ${benchmarks.netProfitMargin.target}% margin`, money(base.targetPrice)]
+    ];
+    stats.forEach(([label, value]) => {
+      const card = document.createElement('div');
+      card.className = 'rounded-xl border border-white/10 bg-white/[0.03] p-4';
+      card.innerHTML = `<p class="text-[0.7rem] font-bold uppercase tracking-wider text-white/45">${label}</p><p class="mt-1 font-heading text-xl font-black text-white">${value}</p>`;
+      grid.appendChild(card);
+    });
+
+    const note = document.createElement('p');
+    note.className = 'mt-6 text-xs leading-relaxed text-white/50';
+    note.textContent = `What-if view: ${money(adjusted.totalCost)} total cost at the current slider settings, ${pct(adjusted.margin)} margin. Benchmarks are planning rules of thumb, not survey results. Sources: ${benchmarks.sources.map((source) => source.name).join(', ')}.`;
+
+    const cta = document.createElement('div');
+    cta.className = 'mt-6 flex flex-wrap gap-3';
+    cta.innerHTML = `
+      <a href="/pricing/" class="rounded-full border border-white/25 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10">See pricing →</a>
+      <a href="/promotions/free-seo-audit/" class="rounded-full border border-brand-accent/50 bg-brand-accent/10 px-5 py-2.5 text-sm font-semibold text-brand-accent hover:bg-brand-accent/20">Get a free SEO audit →</a>`;
+
+    area.append(heading, wrapper, grid, note, cta);
+  }
+
+  // ---------- localStorage ----------
+  let saveTimer: number | undefined;
+  function save() {
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(() => {
+      try {
+        const state: Record<string, string> = {};
+        inputs.forEach((input) => { state[input.dataset.jc as string] = input.value; });
+        if (laborSlider) state['whatif-labor'] = laborSlider.value;
+        if (materialSlider) state['whatif-material'] = materialSlider.value;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const savedEl = $('jc-saved');
+        if (savedEl) {
+          savedEl.textContent = 'Saved on this device';
+          window.setTimeout(() => { savedEl.textContent = ''; }, 1600);
+        }
+      } catch { /* private mode or storage full */ }
+    }, 300);
+  }
+
+  function restore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const state = JSON.parse(raw) as Record<string, string>;
+      inputs.forEach((input) => {
+        const value = state[input.dataset.jc as string];
+        if (typeof value === 'string') input.value = value;
+      });
+      if (laborSlider && state['whatif-labor']) laborSlider.value = state['whatif-labor'];
+      if (materialSlider && state['whatif-material']) materialSlider.value = state['whatif-material'];
+    } catch { /* ignore corrupt state */ }
+  }
+
+  // ---------- lead form ----------
+  const FREE_EMAIL_DOMAINS = ['gmail.com', 'googlemail.com', 'yahoo.com', 'ymail.com', 'hotmail.com', 'outlook.com', 'live.com', 'msn.com', 'aol.com', 'icloud.com', 'me.com', 'proton.me', 'protonmail.com', 'gmx.com', 'mail.com'];
+
+  function emailIsBusiness(value: string): boolean {
+    const domain = value.trim().toLowerCase().split('@')[1] || '';
+    return domain.length > 0 && !FREE_EMAIL_DOMAINS.includes(domain);
+  }
+
+  function unlock() {
+    const locked = $('jc-gate-locked');
+    const unlocked = $('jc-unlocked');
+    if (locked) locked.hidden = true;
+    if (unlocked) unlocked.hidden = false;
+    renderBreakdown(compute(false), compute(true));
+    try { localStorage.setItem(UNLOCK_KEY, '1'); } catch { /* ignore */ }
+    unlocked?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  const form = $('jc-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const status = $('jc-form-status');
+    const emailError = $('jc-email-error');
+    const submitBtn = $('jc-submit') as HTMLButtonElement | null;
+    const emailInput = form.elements.namedItem('email') as HTMLInputElement | null;
+    const companyInput = form.elements.namedItem('company') as HTMLInputElement | null;
+
+    if (emailError) emailError.classList.add('hidden');
+    if (!emailInput || !companyInput || !companyInput.value.trim() || !emailInput.value.trim()) {
+      if (status) status.textContent = 'Add your company name and email first.';
+      return;
+    }
+    if (!emailIsBusiness(emailInput.value)) {
+      emailError?.classList.remove('hidden');
+      emailInput.focus();
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (status) status.textContent = 'Sending…';
+
+    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.startsWith('TODO')) {
+      // Honest fallback for local/dev previews: do not pretend the lead was sent.
+      if (status) status.textContent = 'Lead capture is not connected in this environment, so nothing was sent. Your breakdown is unlocked below for preview.';
+      if (submitBtn) submitBtn.disabled = false;
+      unlock();
+      return;
+    }
+
+    try {
+      const payload = new FormData(form);
+      payload.append('access_key', WEB3FORMS_ACCESS_KEY);
+      const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: payload });
+      const result = await response.json();
+      if (response.ok && result.success) {
+        if (status) status.textContent = 'Sent. Your breakdown is unlocked below.';
+        unlock();
+      } else if (status) {
+        status.textContent = 'Something went wrong sending that. Please call (704) 473-8188 or email dave@shelbywebco.com.';
+      }
+    } catch {
+      if (status) status.textContent = 'Something went wrong sending that. Please call (704) 473-8188 or email dave@shelbywebco.com.';
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+
+  // ---------- wiring ----------
+  inputs.forEach((input) => input.addEventListener('input', render));
+  laborSlider?.addEventListener('input', render);
+  materialSlider?.addEventListener('input', render);
+  $('jc-print')?.addEventListener('click', () => window.print());
+
+  restore();
+  render();
+
+  try {
+    if (localStorage.getItem(UNLOCK_KEY) === '1') {
+      const locked = $('jc-gate-locked');
+      const unlocked = $('jc-unlocked');
+      if (locked) locked.hidden = true;
+      if (unlocked) unlocked.hidden = false;
+      renderBreakdown(compute(false), compute(true));
+    }
+  } catch { /* ignore */ }
+
+  // gtag('event', 'job_costing_calculator_view'); // TODO: enable once GA4 is confirmed.
+</script>
+
+<style is:global>
+  .jc-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    background: rgb(255 255 255 / 0.06);
+    padding: 0.65rem 0.9rem;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .jc-input:focus {
+    outline: none;
+    border-color: var(--color-brand-accent);
+    box-shadow: 0 0 0 3px rgb(132 204 22 / 0.2);
+  }
+  .jc-lead-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    background: rgb(255 255 255 / 0.06);
+    padding: 0.7rem 0.9rem;
+    color: #fff;
+    font-size: 0.95rem;
+  }
+  .jc-lead-input:focus {
+    outline: none;
+    border-color: var(--color-brand-accent);
+    box-shadow: 0 0 0 3px rgb(132 204 22 / 0.2);
+  }
+  .jc-lead-input option { color: #111; }
+
+  @media print {
+    body { background: #fff !important; }
+    body * { visibility: hidden; }
+    #jc-breakdown, #jc-breakdown * { visibility: visible; }
+    #jc-breakdown {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      border: 0 !important;
+      background: #fff !important;
+      padding: 0 !important;
+    }
+    #jc-breakdown * { color: #111 !important; background: transparent !important; box-shadow: none !important; }
+    #jc-breakdown a { display: none !important; }
+  }
+</style>
