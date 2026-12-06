@@ -7,6 +7,8 @@ interface Props {
   titleClass?: string;
   eyebrowClass?: string;
   subtitle?: string;
+  /** One-line clarification shown under the plans: setup vs. monthly. */
+  setupNote?: string;
   variant?: 'launch-first' | 'monthly-first';
   only?: 'website' | 'seo' | 'leads';
   bare?: boolean;
@@ -26,6 +28,7 @@ const {
   titleClass = 'font-heading text-4xl md:text-5xl font-bold text-white mb-6',
   eyebrowClass = 'text-brand-accent text-sm uppercase tracking-widest mb-4',
   subtitle = 'A professionally managed website with built-in ongoing SEO for <span class="text-brand-accent font-semibold">$297/month</span> — no large upfront project bill. Build, host, maintain, and grow — all in one plan.',
+  setupNote = 'Your setup fee covers the build and configuration. Your monthly plan covers the ongoing work.',
   variant = 'launch-first',
   only = '',
   bare = false,
@@ -56,6 +59,8 @@ interface Tier {
   monthly: string;
   badge: string | null;
   description: string;
+  /** One-time setup deliverables. Rendered above the monthly list. */
+  setupIncludes?: string[];
   features: string[];
   bestFor: string;
 }
@@ -68,11 +73,15 @@ const tiers: Tier[] = [
     monthly: '$297',
     badge: null,
     description: 'A professionally managed website for $297/month — without a $3,000 to $8,000 upfront project bill.',
+    setupIncludes: [
+      'Custom 4–5 page mobile-first website, built and launched',
+      'Indexing, sitemap, schema and speed set up correctly',
+      'Google Business Profile claimed and configured',
+      'Contact forms and lead alerts wired to your phone or email',
+      'Google Analytics and Search Console connected on day one',
+    ],
     features: [
-      '4–5 page mobile-first website',
       'Hosting, SSL, backups & security',
-      'Contact forms & lead notifications',
-      'Google Analytics & Search Console',
       'Foundational on-page & local SEO',
       'One small monthly edit request',
       'Monthly performance snapshot',
@@ -84,19 +93,27 @@ const tiers: Tier[] = [
   {
     key: 'seo',
     name: 'Plus',
-    launch: '$597 setup',
+    launch: '$797 setup',
     monthly: '$597',
     badge: 'Most Popular',
     description: 'Active local SEO, content, Google Business Profile support, and reporting for real visibility growth.',
+    setupIncludes: [
+      'Everything in the Core setup',
+      'Keyword and competitor research that shapes your page plan',
+      'First 3 service or location pages written before launch',
+      'Review-request system built and ready to use',
+      'Local citation cleanup started on your top directories',
+      'Baseline report, so month-one progress is measurable',
+    ],
     features: [
       'Everything in Core',
-      'Keyword & competitor research',
+      'Keyword & competitor research every month',
       'Search Console analysis & fixes',
       'New service/location content',
       '<span class="animate-blog-stream [-webkit-text-stroke:0.5px_rgba(255,255,255,0.9)]">Blog</span> Buildout — Custom Content articles for your specific Niche!',
       'Google Business Profile optimization',
-      'Review-generation system',
-      'Local citation cleanup/buildout',
+      'Review generation & review replies',
+      'Ongoing local citation building',
       'Conversion-rate improvements',
       'AI-visibility tracking & schema markup',
       'Milestone audits every 90 days — pause or reduce if no meaningful work remains',
@@ -106,15 +123,23 @@ const tiers: Tier[] = [
   {
     key: 'leads',
     name: 'Ultra',
-    launch: '$597 setup',
+    launch: '$997 setup',
     monthly: '$797',
     badge: null,
     description: 'SEO plus conversion optimization, lead tracking, follow-up workflows, and priority support.',
+    setupIncludes: [
+      'Everything in the Plus setup',
+      'Call and form tracking, so you can see which leads came from where',
+      'Automated follow-up workflow — instant reply and a lead-alert sequence',
+      'Conversion review of your key pages and forms',
+      'Custom dashboard configured around your goals',
+      'Priority onboarding with a strategy session before the build starts',
+    ],
     features: [
       'Everything in Plus',
       'Conversion-rate optimization',
-      'Lead tracking & attribution',
-      'Follow-up workflows & automation',
+      'Lead tracking & attribution reporting',
+      'Follow-up workflow management',
       'Priority support & strategy',
       'Advanced analytics & reporting',
       'Dedicated growth manager',
@@ -215,6 +240,9 @@ const shellClass = bare ? '' : 'py-24 px-4';
               ? 'Foundational SEO, active local visibility, content, and AI-visibility work — one monthly engagement with published scope and no surprise upsells.'
               : 'Every setup comes with ongoing SEO built in — visibility is one of the core components of what turns a website into a lead-generating asset. Prefer just the site? The note under the plans covers the site-only care option.'}
           </p>
+          {variant !== 'monthly-first' && (
+            <p class="text-brand-accent/90 font-medium text-sm md:text-base max-w-2xl mx-auto mt-3">{setupNote}</p>
+          )}
         </div>
       </>
     )}
@@ -223,6 +251,7 @@ const shellClass = bare ? '' : 'py-24 px-4';
       {visibleTiers.map((tier) => (
         <div
           class:list={[
+            'flex flex-col',
             cardClasses(Boolean(tier.badge)),
             focus === tier.key ? 'ring-2 ring-brand-accent ring-offset-2 ring-offset-[#091523]' : '',
           ]}
@@ -248,7 +277,7 @@ const shellClass = bare ? '' : 'py-24 px-4';
                 <>
                   <span class="inline-block bg-brand-accent/15 border border-brand-accent/30 text-brand-accent text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">One-time</span>
                   <span class="text-white/60 text-xs uppercase tracking-widest">Setup</span>
-                  <span class="text-[3rem] md:text-[3.6rem] font-black font-nav bg-[linear-gradient(110deg,#f3db70,45%,#fff,55%,#9b7b2a)] bg-[length:200%_auto] bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(243,219,112,0.35)] whitespace-nowrap">
+                  <span class="text-[3.25rem] md:text-[3.85rem] font-black font-nav bg-[linear-gradient(110deg,#c9d1dc_25%,#ffffff_46%,#eef2f7_54%,#8f99a8_74%,#dde3ea_90%)] bg-[length:200%_auto] bg-clip-text text-transparent drop-shadow-[0_0_14px_rgba(206,219,238,0.38)] whitespace-nowrap">
                     {tier.launch.split(' ')[0]}<span class="block text-center text-lg md:text-xl font-extrabold tracking-wide mt-1">{tier.launch.split(' ').slice(1).join(' ')}</span>
                   </span>
                   <span class="text-zinc-200 text-xs font-bold tracking-widest my-1">then, per month</span>
@@ -260,11 +289,32 @@ const shellClass = bare ? '' : 'py-24 px-4';
               )}
             </div>
           </div>
-          <ul class={`space-y-3 text-sm mb-8 flex-1 ${skin === 'charcoal' ? 'text-white/85' : 'text-white/70'}`}>
-            {tier.features.map((feature) => (
-              feature.includes('<') ? <li set:html={`• ${feature}`} /> : <li>• {feature}</li>
-            ))}
-          </ul>
+          {variant !== 'monthly-first' && tier.setupIncludes ? (
+            <>
+              <div class="mb-5">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-brand-accent mb-2">Setup includes</p>
+                <ul class={`space-y-2 text-sm ${skin === 'charcoal' ? 'text-white/85' : 'text-white/70'}`}>
+                  {tier.setupIncludes.map((item) => (
+                    item.includes('<') ? <li set:html={`• ${item}`} /> : <li>• {item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mb-8 flex-1">
+                <p class={`text-[10px] font-bold uppercase tracking-widest mb-2 ${skin === 'charcoal' ? 'text-white/70' : 'text-white/60'}`}>Every month</p>
+                <ul class={`space-y-3 text-sm ${skin === 'charcoal' ? 'text-white/85' : 'text-white/70'}`}>
+                  {tier.features.map((feature) => (
+                    feature.includes('<') ? <li set:html={`• ${feature}`} /> : <li>• {feature}</li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          ) : (
+            <ul class={`space-y-3 text-sm mb-8 flex-1 ${skin === 'charcoal' ? 'text-white/85' : 'text-white/70'}`}>
+              {tier.features.map((feature) => (
+                feature.includes('<') ? <li set:html={`• ${feature}`} /> : <li>• {feature}</li>
+              ))}
+            </ul>
+          )}
           <p class="text-brand-accent/90 text-xs font-semibold mb-4">Best for: {tier.bestFor}</p>
           <a
             href={ctaHref}
