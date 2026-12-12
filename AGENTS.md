@@ -61,6 +61,7 @@ Core idea: **Website Rescue** — fix websites that don't work (visibility, cred
 
 ## Tech notes
 - Astro static site; git push → Vercel auto-deploy. Build: `npm run build`. Check: `npx astro check --no-sync`.
+- **npm overrides** (in `package.json`): `glob`, `minimatch`, `path-to-regexp`, `postcss-selector-parser`, `tar`, plus `css-select@7.0.0` + `css-what@8.1.0` to clear the css-what advisories (svgo still pins the vulnerable majors). Verified in a scratch copy: `npm audit` 0 vulns and a clean build; revisit when svgo bumps css-what itself.
 - Design: Tailwind, dark bg (`#08090f`-ish), brand accent lime (`brand-accent`), `font-heading`.
 - FAQ patterns: homepage uses `FaqSection.astro` (items array + JSON schema); pricing uses `PricingFaqBoard.astro` (grouped accordions); geo/blog pages embed JSON-LD directly.
 - Nav components: `src/components/DesktopNav.jsx`, `MobileNav.jsx`, `Footer.astro` — hold "Website Setup — $597" links.

@@ -179,7 +179,7 @@ export default function MobileNav() {
       </button>
 
       <div
-        className={`md:hidden fixed inset-0 z-[90] transition-opacity duration-300 ${
+        className={`md:hidden fixed inset-0 z-[90] font-syne transition-opacity duration-300 ${
           isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-hidden={!isOpen}

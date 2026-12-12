@@ -318,7 +318,7 @@ const showBreadcrumbBar = pathSegments.length > 0;
     
     <title>{fullTitle}</title>
   </head>
-  <body class:list={[bgVariant === 'charcoal' ? 'bg-[#111214]' : bgVariant === 'blue' ? 'bg-[#091523]' : 'bg-brand-darkest', 'text-white font-body antialiased relative overflow-x-hidden pb-[60px] md:pb-0']}>
+  <body class:list={[bgVariant === 'charcoal' ? 'bg-[#111214]' : bgVariant === 'blue' ? 'bg-[#0f1014]' : 'bg-brand-darkest', 'text-white font-body antialiased relative overflow-x-hidden pb-[60px] md:pb-0']}>
     <!-- Texture & Lighting Background -->
     <div class="fixed inset-0 -z-50 overflow-hidden pointer-events-none">
       {bgVariant === 'charcoal' ? (
@@ -330,8 +330,8 @@ const showBreadcrumbBar = pathSegments.length > 0;
         </>
       ) : bgVariant === 'blue' ? (
         <>
-          <!-- Deep brand blue base -->
-          <div class="absolute inset-0 bg-gradient-to-b from-[#07090e] via-[#091523] to-[#0d2a5c]"></div>
+          <!-- Charcoal base with a hint of deep blue -->
+          <div class="absolute inset-0 bg-gradient-to-b from-[#0b0c0f] via-[#101116] to-[#151820]"></div>
           <!-- Faded white grid -->
           <div class="absolute inset-0 opacity-[0.10]" style="background-image: linear-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.6) 1px, transparent 1px); background-size: 40px 40px;"></div>
         </>

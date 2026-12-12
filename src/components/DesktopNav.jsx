@@ -32,7 +32,7 @@ export default function DesktopNav() {
   }, []);
 
   return (
-    <div className="hidden md:flex items-center space-x-4 font-body">
+    <div className="hidden md:flex items-center space-x-4 font-syne">
       <a href="/" className="text-white text-[1.1rem] leading-relaxed font-medium tracking-tight drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)] hover:text-white transition-all duration-300 border border-transparent hover:border-white/60 hover:bg-white/10 hover:shadow-[0_0_15px_rgba(255,255,255,0.4)] px-3 py-1.5 rounded-lg">Home</a>
       
       {/* Services Dropdown */}
