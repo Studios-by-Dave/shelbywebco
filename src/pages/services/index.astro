@@ -7,8 +7,8 @@ import GoogleReview from '../../components/GoogleReview.astro';
 <BaseLayout 
   bgVariant="blue"
   bgVariant="blue"
-  title="Web Design, SEO & Digital Services"
-  description="Professional web design, SEO, branding, and custom software development for local businesses in Shelby, NC and surrounding areas."
+  title="Services & Growth Infrastructure"
+  description="Core digital services plus growth infrastructure: smart booking systems, profit analytics, and an AI business assistant (Jarvis)."
 >
 
   <!-- Hero Section -->
@@ -36,8 +36,8 @@ import GoogleReview from '../../components/GoogleReview.astro';
   <!-- Services Grid -->
   <section class="py-24 px-4" aria-labelledby="services-grid-heading">
     <div class="max-w-7xl mx-auto">
-      <h2 id="services-grid-heading" class="sr-only">Our core services</h2>
-      <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <h2 id="services-grid-heading" class="sr-only">Services & Growth Infrastructure</h2>
+      <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-6">
           <!-- Web Design Card -->
           <a href="/services/web-design/" class="group block bg-[linear-gradient(165deg,#272a31_0%,#1a1c22_38%,#131418_75%,#0f1014_100%)] border border-white/10 rounded-2xl p-6 hover:border-brand-accent/60 hover:bg-white/[0.07] hover:-translate-y-2 transition-all duration-300 ease-out will-change-transform relative overflow-hidden cursor-pointer">
             <div class="absolute -top-24 -right-24 w-48 h-48 bg-lime-500/5 blur-[80px] group-hover:bg-lime-500/20 transition-all duration-500"></div>
@@ -140,6 +140,66 @@ import GoogleReview from '../../components/GoogleReview.astro';
               </ul>
               <span class="text-brand-accent hover:text-brand-accentLight text-[1.07rem] font-medium transition-colors">
                 Learn About Custom Software →
+              </span>
+            </div>
+          </a>
+
+          <!-- Smart Booking Systems Card -->
+          <a href="/services/smart-booking-systems/" class="group block bg-[linear-gradient(165deg,#272a31_0%,#1a1c22_38%,#131418_75%,#0f1014_100%)] border border-white/10 rounded-2xl p-6 hover:border-brand-accent/60 hover:bg-white/[0.07] hover:-translate-y-2 transition-all duration-300 ease-out will-change-transform relative overflow-hidden cursor-pointer">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-lime-500/5 blur-[80px] group-hover:bg-lime-500/20 transition-all duration-500"></div>
+            <div class="relative z-10">
+              <div class="w-20 h-20 bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] rounded-xl flex items-center justify-center mb-4">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-10 h-10 text-brand-darkest"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              </div>
+              <h3 class="font-heading text-[1.9rem] font-bold text-white mb-3">Smart Booking Systems</h3>
+              <p class="text-[1.07rem] text-white/70 mb-4">Calendar integration that turns every ringing phone into a scheduled walk-through &mdash; so no lead goes to your competitor.</p>
+              <ul class="space-y-2 text-[1.07rem] text-white/70 mb-4">
+                <li>• Calendly &amp; Google Calendar sync</li>
+                <li>• Automatic appointment scheduling</li>
+                <li>• Lead qualification while on site</li>
+              </ul>
+              <span class="text-brand-accent hover:text-brand-accentLight text-[1.07rem] font-medium transition-colors">
+                Learn About Smart Booking →
+              </span>
+            </div>
+          </a>
+
+          <!-- Profit Analytics Dashboard Card -->
+          <a href="/services/profit-analytics-dashboard/" class="group block bg-[linear-gradient(165deg,#272a31_0%,#1a1c22_38%,#131418_75%,#0f1014_100%)] border border-white/10 rounded-2xl p-6 hover:border-brand-accent/60 hover:bg-white/[0.07] hover:-translate-y-2 transition-all duration-300 ease-out will-change-transform relative overflow-hidden cursor-pointer">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-lime-500/5 blur-[80px] group-hover:bg-lime-500/20 transition-all duration-500"></div>
+            <div class="relative z-10">
+              <div class="w-20 h-20 bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] rounded-xl flex items-center justify-center mb-4">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-10 h-10 text-brand-darkest"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+              </div>
+              <h3 class="font-heading text-[1.9rem] font-bold text-white mb-3">Profit Analytics Dashboard</h3>
+              <p class="text-[1.07rem] text-white/70 mb-4">Revenue vs. cost breakdown, margin trends, and ROI reporting so you always know what&apos;s working.</p>
+              <ul class="space-y-2 text-[1.07rem] text-white/70 mb-4">
+                <li>• Revenue vs cost tracking</li>
+                <li>• Margin &amp; ROI trends</li>
+                <li>• Exportable reports</li>
+              </ul>
+              <span class="text-brand-accent hover:text-brand-accentLight text-[1.07rem] font-medium transition-colors">
+                Learn About Analytics →
+              </span>
+            </div>
+          </a>
+
+          <!-- AI Business Assistant (Jarvis) Card -->
+          <a href="/services/ai-jarvis/" class="group block bg-[linear-gradient(165deg,#272a31_0%,#1a1c22_38%,#131418_75%,#0f1014_100%)] border border-white/10 rounded-2xl p-6 hover:border-brand-accent/60 hover:bg-white/[0.07] hover:-translate-y-2 transition-all duration-300 ease-out will-change-transform relative overflow-hidden cursor-pointer">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-lime-500/5 blur-[80px] group-hover:bg-lime-500/20 transition-all duration-500"></div>
+            <div class="relative z-10">
+              <div class="w-20 h-20 bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] rounded-xl flex items-center justify-center mb-4">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-10 h-10 text-brand-darkest"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+              </div>
+              <h3 class="font-heading text-[1.9rem] font-bold text-white mb-3">AI Business Assistant (Jarvis)</h3>
+              <p class="text-[1.07rem] text-white/70 mb-4">Your own 24/7 AI office manager &mdash; answers calls at 6 PM, qualifies leads, books walk-throughs, and runs follow-ups.</p>
+              <ul class="space-y-2 text-[1.07rem] text-white/70 mb-4">
+                <li>• Instant call reply</li>
+                <li>• Appointment scheduling</li>
+                <li>• Automated follow-up sequences</li>
+              </ul>
+              <span class="text-brand-accent hover:text-brand-accentLight text-[1.07rem] font-medium transition-colors">
+                Learn About AI Assistant →
               </span>
             </div>
           </a>

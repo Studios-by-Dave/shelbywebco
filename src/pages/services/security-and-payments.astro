@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PixieDust from '../../components/PixieDust.jsx';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faqItems = [
+  {
+    question: 'Why don\'t you integrate payment systems into our website?',
+    answer: 'We deliberately leave payment processing to your own secure checkout. Following the sharp uptick in global cyber-attacks and data-breach incidents, we chose not to handle card data on our servers. This is not a Shelby Web Co-specific issue — it is a broader industry shift toward reducing attack surface, avoiding extra compliance burden, and keeping client payment details off the agency side.'
+  },
+  {
+    question: 'So who handles payments for my business?',
+    answer: 'You do, through your existing PCI-compliant checkout. We keep the rest of the stack secure — SSL, backups, vulnerability monitoring, and ongoing updates — so your checkout stays protected without us touching the payment flow.'
+  },
+  {
+    question: 'What security do you include?',
+    answer: 'Every active plan includes hosting, SSL, automated backups, security monitoring, and regular updates. The Website Rescue Report also includes a basic external security scorecard. That is not a penetration test, and we won\'t pretend it is.'
+  },
+  {
+    question: 'Does this mean my site is any less safe?',
+    answer: 'No. It means fewer places for card data to live and fewer systems for an attacker to reach. Your site gets the security work it needs without adding payment integrations that expand exposure.'
+  }
+];
+---
+
+<BaseLayout
+  bgVariant="blue"
+  title="Security & Payment Practices | Shelby Web Co"
+  description="Why Shelby Web Co deliberately does not integrate payment systems, and what security coverage we provide instead: SSL, backups, monitoring, and updates."
+>
+
+  <!-- Hero -->
+  <section class="py-10 lg:py-16 px-4 relative overflow-hidden" data-animate>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <p class="text-brand-accent text-sm uppercase tracking-widest mb-4">&#10022; Security &amp; Payment Practices</p>
+      <div class="relative inline-block">
+        <PixieDust client:load side="right" />
+        <h1 class="font-heading text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
+          Why We Don't Integrate <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-blue-light to-brand-accent">Payment Systems</span>
+        </h1>
+      </div>
+      <p class="text-lg md:text-xl text-white max-w-3xl mx-auto mb-6">
+        Payment processing is deliberately left to your own secure checkout. Following the sharp uptick in global cyber-attacks and data-breach incidents, we chose not to handle card data on our servers.
+      </p>
+      <p class="text-base md:text-lg text-white/80 max-w-3xl mx-auto mb-8">
+        This is not a Shelby Web Co-specific issue &mdash; it reflects a broader industry shift toward reducing attack surface, avoiding extra compliance burden, and keeping client payment details off the agency side.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/contact/"
+          class="cta-glow-shine inline-block bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] text-black px-8 py-3 rounded-xl font-bold border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-2px_6px_rgba(0,0,0,0.25),0_4px_14px_rgba(0,0,0,0.4),0_2px_8px_rgba(132,204,22,0.35),0_0_20px_rgba(132,204,22,0.25)] hover:from-[#b5f146] hover:via-brand-accent-light hover:to-[#4d7c0f] hover:-translate-y-[1px] active:translate-y-[1px] transition-all duration-300"
+        >
+          Ask Us About Security
+        </a>
+        <a
+          href="/promotions/free-seo-audit/"
+          class="inline-block px-8 py-3 rounded-xl font-bold text-white border border-white/20 bg-white/[0.04] hover:bg-white/[0.08] hover:-translate-y-[1px] transition-all duration-300"
+        >
+          Start With the Free Audit
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why we don't integrate payment systems -->
+  <section class="py-16 px-4 border-y border-white/10">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <p class="text-brand-accent text-sm uppercase tracking-widest mb-4">&#10022; The Reasoning</p>
+        <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-4">Why We Leave Payments Off Our Servers</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-[#1c1d26] p-8 rounded-2xl border border-white/10">
+          <h3 class="text-xl font-bold text-white mb-3">Reduced Attack Surface</h3>
+          <p class="text-white/90">No card data means no payment endpoints for an attacker to target. Every integration we don't operate is one fewer system to defend during a period of heightened cyber-attack activity.</p>
+        </div>
+        <div class="bg-[#1c1d26] p-8 rounded-2xl border border-white/10">
+          <h3 class="text-xl font-bold text-white mb-3">Lower Compliance Overhead</h3>
+          <p class="text-white/90">Handling payments brings PCI obligations and liability that expand with every stored transaction. Leaving processing to your secure checkout keeps that burden out of your web budget.</p>
+        </div>
+        <div class="bg-[#1c1d26] p-8 rounded-2xl border border-white/10">
+          <h3 class="text-xl font-bold text-white mb-3">Client-Controlled Checkout</h3>
+          <p class="text-white/90">You keep ownership of the payment relationship and the checkout experience. We build the lead-capture path that gets customers there, without inserting ourselves into the money flow.</p>
+        </div>
+        <div class="bg-[#1c1d26] p-8 rounded-2xl border border-white/10">
+          <h3 class="text-xl font-bold text-white mb-3">A Broader Industry Shift</h3>
+          <p class="text-white/90">This isn't a Shelby Web Co-specific incident response. Agencies across the market are moving away from in-house payment handling as global cyber-attack incidents climb.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we do cover -->
+  <section class="py-16 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <p class="text-brand-accent text-sm uppercase tracking-widest mb-4">&#10022; What We Do Cover</p>
+        <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-4">The Security Work We Do Handle</h2>
+        <p class="text-white/85 max-w-2xl mx-auto">No payment integrations &mdash; but your site still gets the surrounding security stack on every active plan.</p>
+      </div>
+      <ul class="grid sm:grid-cols-2 gap-4">
+        <li class="flex gap-3 items-start bg-white/[0.04] border border-white/10 rounded-xl p-5">
+          <span class="text-brand-accent font-bold">&#10003;</span>
+          <span class="text-white">SSL and HTTPS configuration</span>
+        </li>
+        <li class="flex gap-3 items-start bg-white/[0.04] border border-white/10 rounded-xl p-5">
+          <span class="text-brand-accent font-bold">&#10003;</span>
+          <span class="text-white">Automated backups and restore coverage</span>
+        </li>
+        <li class="flex gap-3 items-start bg-white/[0.04] border border-white/10 rounded-xl p-5">
+          <span class="text-brand-accent font-bold">&#10003;</span>
+          <span class="text-white">Security monitoring and software updates</span>
+        </li>
+        <li class="flex gap-3 items-start bg-white/[0.04] border border-white/10 rounded-xl p-5">
+          <span class="text-brand-accent font-bold">&#10003;</span>
+          <span class="text-white">External security scorecard in the Website Rescue Report</span>
+        </li>
+      </ul>
+      <p class="text-white/70 text-sm text-center mt-8">
+        The Website Rescue Report scorecard covers basic visible risks &mdash; HTTPS status, outdated software, and obvious issues. It is not a penetration test.
+      </p>
+    </div>
+  </section>
+
+  <FaqSection items={faqItems} />
+
+  <!-- CTA -->
+  <section class="py-16 px-4">
+    <div class="max-w-3xl mx-auto rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-10 text-center">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-white mb-4">Questions About Security or Payments?</h2>
+      <p class="text-lg text-white/90 mb-8 max-w-xl mx-auto">
+        We'll be straight with you about what belongs on your site, what doesn't, and what we do to keep it protected.
+      </p>
+      <a
+        href="/contact/"
+        class="cta-glow-shine inline-block bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] text-black px-8 py-3 rounded-xl font-bold border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-2px_6px_rgba(0,0,0,0.25),0_4px_14px_rgba(0,0,0,0.4),0_2px_8px_rgba(132,204,22,0.35),0_0_20px_rgba(132,204,22,0.25)] hover:from-[#b5f146] hover:via-brand-accent-light hover:to-[#4d7c0f] hover:-translate-y-[1px] active:translate-y-[1px] transition-all duration-300"
+      >
+        Contact Us
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>

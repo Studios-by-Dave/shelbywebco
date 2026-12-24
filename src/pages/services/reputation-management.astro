@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PixieDust from '../../components/PixieDust.jsx';
+import FaqSection from '../../components/FaqSection.astro';
+import Image from '../../components/OptimizedImage.astro';
+import reputationImg from '../../../assets/Reputation Management Success Flow.png';
+
+const faqItems = [
+  {
+    question: 'How does it get me more reviews?',
+    answer: 'Most happy customers are willing to leave a review — they just forget, or nobody ever asks at the right moment. This system asks automatically after a great experience, while the good feeling is fresh, and sends customers straight to your Google profile to leave the review.'
+  },
+  {
+    question: 'Does it guarantee 5-star reviews?',
+    answer: 'No system can guarantee that, and you should be suspicious of anyone who promises it. What this does is make asking consistent: every happy customer gets asked, every time, instead of only when you happen to remember. More asks at the right moment means more reviews over time.'
+  },
+  {
+    question: 'Why do Google reviews matter for my business?',
+    answer: 'When homeowners search for a local business, your review count, rating, and recency are part of why they pick you over the next name — and part of how you show up in local search results. A steady stream of recent reviews builds the trust that turns a search into a call.'
+  },
+  {
+    question: 'How much does it cost?',
+    answer: 'Reviews & Reputation Management is quoted based on your setup and follow-up needs. Ask us about it and we will confirm the exact pricing before anything starts — no surprise invoices.'
+  },
+  {
+    question: 'How do we start?',
+    answer: 'With the free SEO audit. We look at your Google profile and review presence the way a customer would, and show you where you stand — and where reviews may be costing you jobs.'
+  }
+];
+---
+
+<BaseLayout
+  bgVariant="blue"
+  title="Reviews & Reputation Management — Get More 5-Star Reviews | Shelby Web Co"
+  description="Happy customers forget to leave reviews. We ask automatically after every great job, so more 5-star Google reviews build your rankings, trust, and calls. Ask Shelby Web Co how it works."
+>
+
+  <!-- Hero -->
+  <section class="py-10 lg:py-16 px-4" data-animate>
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-brand-accent text-sm uppercase tracking-widest mb-4">✦ Reviews &amp; Reputation Management</p>
+      <div class="relative inline-block">
+        <PixieDust client:load />
+        <h1 class="font-heading text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
+          Get More <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-blue-light to-brand-accent">5-Star Reviews</span> — Without Chasing Anyone
+        </h1>
+      </div>
+      <p class="text-lg md:text-xl text-white max-w-3xl mx-auto mb-6">
+        Your customers loved the work. They meant to leave a review. Then life got busy, and the moment passed — while a competitor with fewer happy customers (but more reviews) wins the next search.
+      </p>
+      <p class="text-base md:text-lg text-white/80 max-w-3xl mx-auto mb-8">
+        Reviews &amp; Reputation Management asks automatically after every great experience, so the reviews you have earned actually get left — on Google, where the next customer is looking.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/promotions/free-seo-audit/"
+          class="cta-glow-shine inline-block bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] text-black px-8 py-3 rounded-xl font-bold border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-2px_6px_rgba(0,0,0,0.25),0_4px_14px_rgba(0,0,0,0.4),0_2px_8px_rgba(132,204,22,0.35),0_0_20px_rgba(132,204,22,0.25)] hover:from-[#b5f146] hover:via-brand-accent-light hover:to-[#4d7c0f] hover:-translate-y-[1px] active:translate-y-[1px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_6px_rgba(0,0,0,0.3)] transition-all duration-300"
+        >
+          Start With the Free Audit
+        </a>
+        <a
+          href="/contact/?service=reputation-management"
+          class="inline-block px-8 py-3 rounded-xl font-bold text-white border border-white/20 bg-white/[0.04] hover:bg-white/[0.08] hover:-translate-y-[1px] transition-all duration-300"
+        >
+          Ask About Reviews &amp; Reputation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infographic -->
+  <section class="py-10 px-4" data-animate>
+    <figure class="max-w-6xl mx-auto">
+      <Image
+        src={reputationImg}
+        alt="Reputation Management infographic in 6 steps: a happy customer after a great experience; the system automatically asks for a review; the customer leaves a 5-star review on Google; the business builds a stronger online reputation with more 5-star reviews, higher rankings, and more trust; more new local customers are attracted; the business grows with more calls, more leads, and more revenue"
+        class="w-full h-auto rounded-2xl border border-white/10 shadow-[0_20px_40px_rgba(8,9,15,0.45)]"
+      />
+      <figcaption class="text-center text-white/50 text-sm mt-3">
+        How Reviews &amp; Reputation Management works: from a happy customer to a public 5-star review, without you having to ask.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Signs You Need This -->
+  <section class="py-16 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-10 text-center">Your Reputation May Need Help If...</h2>
+      <div class="space-y-4">
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> Customers tell you they loved the work — but your Google profile is nearly empty.</p>
+        </div>
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> A competitor with fewer jobs simply has more, and more recent, reviews when a homeowner searches.</p>
+        </div>
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> Your last reviews are months old. Stale profiles quietly say "are they still in business?"</p>
+        </div>
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> Asking for reviews depends on you remembering in the moment — which, on a busy job site, often means it never happens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-16 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-12 text-center">How Reviews &amp; Reputation Management Works</h2>
+      <div class="space-y-8">
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">1</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">A Happy Customer Finishes a Great Experience</h3>
+            <p class="text-white">The job is done well, the customer is delighted — and they fully intend to say so publicly. Right now, that intention usually fades.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">2</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">The System Automatically Asks for a Review</h3>
+            <p class="text-white">No awkward in-person ask, and nothing to remember. The request goes out automatically while the great experience is fresh.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">3</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Customers Leave Reviews on Google</h3>
+            <p class="text-white">Customers go straight to your Google profile and leave the review — star rating, words, and all — where future customers will actually find it.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">4</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">You Build a Stronger Online Reputation</h3>
+            <p class="text-white">More 5-star reviews, a stronger local presence, and the trust that comes from a profile that stays current. That is a reputation that works while you work.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">5</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">You Attract More New Customers</h3>
+            <p class="text-white">When a homeowner searches for a local business like yours, a strong, recent review profile is a big reason they choose you instead of the next name.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">6</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">You Grow Your Business</h3>
+            <p class="text-white">Reputation on autopilot means more calls, more leads, and more jobs from the customers you already earned — without chasing anyone for a favor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's Included -->
+  <section class="py-16 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-4">What You Get</h2>
+        <p class="text-white max-w-2xl mx-auto">A review system that runs on its own — scoped to your profile and follow-up setup in the free audit.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">Automatic Review Requests</h3>
+          <p class="text-white/90">Every happy customer gets asked at the right moment — automatically, consistently, and without you having to remember or feel awkward.</p>
+        </div>
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">Reviews Where They Count</h3>
+          <p class="text-white/90">Customers are sent straight to your Google profile, so reviews land where local searchers actually look — not scattered or buried.</p>
+        </div>
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">A Reputation That Builds Trust</h3>
+          <p class="text-white/90">A steady stream of recent reviews builds the kind of proof a homeowner needs before picking up the phone and calling you.</p>
+        </div>
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">More Customers From Your Profile</h3>
+          <p class="text-white/90">Stronger reviews help your profile stand out in local searches — turning "near me" searches into calls, leads, and booked jobs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FaqSection items={faqItems} />
+
+  <!-- CTA -->
+  <section class="py-16 px-4">
+    <div class="max-w-3xl mx-auto rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-10 text-center">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-white mb-4">How Do You Look on Google Right Now?</h2>
+      <p class="text-lg text-white/90 mb-8 max-w-xl mx-auto">
+        Start with the free audit. We look at your Google profile and review presence the way a customer would — free for local businesses, no obligation.
+      </p>
+      <a
+        href="/promotions/free-seo-audit/"
+        class="cta-glow-shine inline-block bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] text-black px-8 py-3 rounded-xl font-bold border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-2px_6px_rgba(0,0,0,0.25),0_4px_14px_rgba(0,0,0,0.4),0_2px_8px_rgba(132,204,22,0.35),0_0_20px_rgba(132,204,22,0.25)] hover:from-[#b5f146] hover:via-brand-accent-light hover:to-[#4d7c0f] hover:-translate-y-[1px] active:translate-y-[1px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_6px_rgba(0,0,0,0.3)] transition-all duration-300"
+      >
+        Request Your Free Audit
+      </a>
+      <p class="text-white/70 text-sm mt-6">
+        Want the full every-page diagnosis instead? See the <a href="/pricing/" class="text-brand-accent hover:text-white underline decoration-brand-accent/30">Website Rescue Report</a> or our <a href="/services/" class="text-brand-accent hover:text-white underline decoration-brand-accent/30">all services</a>.
+      </p>
+    </div>
+  </section>
+
+</BaseLayout>

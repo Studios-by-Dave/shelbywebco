@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PixieDust from '../../components/PixieDust.jsx';
+---
+
+<BaseLayout 
+  bgVariant="blue"
+  title="AI Business Assistant Jarvis in Shelby, NC from $597"
+  description="24/7 AI office manager: answers calls at any hour, qualifies leads, and schedules walk-throughs."
+>
+
+  <!-- Hero Section -->
+  <section class="py-10 lg:py-16 px-4 relative overflow-hidden" data-animate>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="relative inline-block">
+        <PixieDust client:load side="right" />
+        <h1 class="font-heading text-[3.6rem] md:text-[4.4rem] lg:text-[4.8rem] font-bold text-white mb-6 leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.15)]">
+          AI Office Manager - Jarvis
+        </h1>
+      </div>
+      <p class="text-lg md:text-xl text-white mb-8">Your own Jarvis: instant call reply, appointment scheduling, and follow-up automation while you are on a job site.</p>
+    </div>
+  </section>
+
+  <!-- Key Features -->
+  <section class="py-20 px-4 border-y border-white/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-6">What You Get</h2>
+        <p class="text-white/90 text-base">Always-on receptionist that handles calls, gathers details, and books the right time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-white mb-4">Start With The Free Audit</h2>
+      <a href="/promotions/free-seo-audit/" class="cta-glow-shine inline-block bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] text-black px-8 py-3 rounded-xl font-bold hover:bg-brand-accent-light transition-all duration-300">
+        Request Your Free Audit
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PixieDust from '../../components/PixieDust.jsx';
+import FaqSection from '../../components/FaqSection.astro';
+import Image from '../../components/OptimizedImage.astro';
+import missedCallImg from '../../../assets/Missed Call Back_ Grow Remodeling Leads.png';
+
+const faqItems = [
+  {
+    question: 'What happens when I miss a call?',
+    answer: 'The caller gets an instant response instead of voicemail silence. Missed Call Back reaches out right away, keeps the conversation going, gathers the project details, and helps get an appointment scheduled — while you are still on the job.'
+  },
+  {
+    question: 'I am on a job site all day. Do I need someone in the office to handle this?',
+    answer: 'No. That is the point. You can not answer the phone with a drill in your hand, and most callers will not wait for a callback hours later. Missed Call Back covers you in the moment the call is missed, so the lead does not go to the next name on Google.'
+  },
+  {
+    question: 'Does it work with my current phone and website?',
+    answer: 'Most setups can work with what you already have. In the free audit we look at how your calls and website forms come in now, and tell you exactly what Missed Call Back would need to plug into — before any work starts.'
+  },
+  {
+    question: 'How much does it cost?',
+    answer: 'Missed Call Back is quoted based on your setup and follow-up needs. Ask us about it and we will confirm the exact pricing before anything starts — no surprise invoices.'
+  },
+  {
+    question: 'How do we start?',
+    answer: 'With the free SEO audit. We look at how leads reach you today — calls, forms, and follow-up — and show you where missed calls may be costing you jobs.'
+  }
+];
+---
+
+<BaseLayout
+  bgVariant="blue"
+  title="Missed Call Text Back — Never Lose a Remodeling Lead | Shelby Web Co"
+  description="On a job site when the phone rings? Missed Call Back responds instantly, qualifies the lead, and helps schedule the appointment — so missed calls stop going to your competitor."
+>
+
+  <!-- Hero -->
+  <section class="py-10 lg:py-16 px-4" data-animate>
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-brand-accent text-sm uppercase tracking-widest mb-4">✦ Missed Call Text Back</p>
+      <div class="relative inline-block">
+        <PixieDust client:load />
+        <h1 class="font-heading text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
+          Missed Call? <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-blue-light to-brand-accent">We Reach Back Instantly.</span>
+        </h1>
+      </div>
+      <p class="text-lg md:text-xl text-white max-w-3xl mx-auto mb-6">
+        You are on the job, both hands busy, and a homeowner who wants a bathroom remodel is calling. If nobody answers, they do not leave a long voicemail — they call the next remodeler.
+      </p>
+      <p class="text-base md:text-lg text-white/80 max-w-3xl mx-auto mb-8">
+        Missed Call Back responds the moment a call is missed, keeps the conversation going, gathers the project details, and helps get a walk-through on the calendar. Never lose a remodeling lead because you were busy remodeling.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/promotions/free-seo-audit/"
+          class="cta-glow-shine inline-block bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] text-black px-8 py-3 rounded-xl font-bold border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-2px_6px_rgba(0,0,0,0.25),0_4px_14px_rgba(0,0,0,0.4),0_2px_8px_rgba(132,204,22,0.35),0_0_20px_rgba(132,204,22,0.25)] hover:from-[#b5f146] hover:via-brand-accent-light hover:to-[#4d7c0f] hover:-translate-y-[1px] active:translate-y-[1px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_6px_rgba(0,0,0,0.3)] transition-all duration-300"
+        >
+          Start With the Free Audit
+        </a>
+        <a
+          href="/contact/?service=missed-call-text-back"
+          class="inline-block px-8 py-3 rounded-xl font-bold text-white border border-white/20 bg-white/[0.04] hover:bg-white/[0.08] hover:-translate-y-[1px] transition-all duration-300"
+        >
+          Ask About Missed Call Back
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infographic -->
+  <section class="py-10 px-4" data-animate>
+    <figure class="max-w-6xl mx-auto">
+      <Image
+        src={missedCallImg}
+        alt="Missed Call Back infographic in 6 steps: a potential customer calls about a bathroom remodel; the remodeler is busy on the job; the call is missed but Missed Call Back has it covered; it calls back and qualifies the lead, gets project details, answers questions, and schedules a time; the customer gets a walk-through appointment scheduled; the remodeler captures the job and grows the business"
+        class="w-full h-auto rounded-2xl border border-white/10 shadow-[0_20px_40px_rgba(8,9,15,0.45)]"
+      />
+      <figcaption class="text-center text-white/50 text-sm mt-3">
+        How Missed Call Back works: from missed call to scheduled walk-through, without you leaving the job site.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Signs You Need This -->
+  <section class="py-16 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-10 text-center">Missed Calls May Be Costing You Jobs If...</h2>
+      <div class="space-y-4">
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> Your phone rings while you are on a job site — and by the time you call back, they have already booked someone else.</p>
+        </div>
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> Callers rarely leave voicemail. A missed call with no instant reply usually means a lost lead.</p>
+        </div>
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> You have no office staff — or you *are* the office staff, the sales team, and the crew.</p>
+        </div>
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> You pay for visibility — ads, a website, a Google profile — but the leads you already earned slip away at the ringing phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-16 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-12 text-center">How Missed Call Back Works</h2>
+      <div class="space-y-8">
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">1</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">A Customer Calls</h3>
+            <p class="text-white">A potential customer calls your business about a remodel. They are ready now — not tonight, not after you are off the ladder.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">2</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">You Are Busy on the Job</h3>
+            <p class="text-white">You can not stop mid-tile, mid-cut, mid-conversation with the homeowner in front of you. The call goes unanswered.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">3</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Missed Call Back Has It Covered</h3>
+            <p class="text-white">Instead of silence, the caller gets an instant response. The conversation starts right away, while their interest is hot.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">4</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">The Lead Gets Qualified</h3>
+            <p class="text-white">Project details get gathered, basic questions get answered, and a time gets suggested — so you come back to a conversation already moving, not a cold voicemail.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">5</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">An Appointment Gets Scheduled</h3>
+            <p class="text-white">The customer agrees to a walk-through time. You walk in knowing who they are, what they want, and when you are meeting.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">6</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">You Capture the Job</h3>
+            <p class="text-white">A call you would have missed becomes a scheduled appointment, a real project, and revenue — instead of a job for your competitor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's Included -->
+  <section class="py-16 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-4">What You Get</h2>
+        <p class="text-white max-w-2xl mx-auto">Automatic coverage for the calls you can not answer — scoped to your setup in the free audit.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">Instant Text-Back</h3>
+          <p class="text-white/90">An immediate response to every missed call, so no caller is left hanging — or dialing your competitor.</p>
+        </div>
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">Lead Qualification</h3>
+          <p class="text-white/90">Project details gathered up front: what they want built, where, and how soon. You call back informed, not blind.</p>
+        </div>
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">Appointments Scheduled</h3>
+          <p class="text-white/90">Help getting a walk-through time on the calendar while the lead is warm, instead of a callback hours later.</p>
+        </div>
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">Follow-Up That Runs Itself</h3>
+          <p class="text-white/90">Follow-up sequences after the first touch, so a busy day on site does not turn into a cold lead by Friday.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FaqSection items={faqItems} />
+
+  <!-- CTA -->
+  <section class="py-16 px-4">
+    <div class="max-w-3xl mx-auto rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-10 text-center">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-white mb-4">How Many Calls Are You Missing?</h2>
+      <p class="text-lg text-white/90 mb-8 max-w-xl mx-auto">
+        Start with the free audit. We look at how leads reach you today and where missed calls may be costing you jobs — free for local businesses, no obligation.
+      </p>
+      <a
+        href="/promotions/free-seo-audit/"
+        class="cta-glow-shine inline-block bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] text-black px-8 py-3 rounded-xl font-bold border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-2px_6px_rgba(0,0,0,0.25),0_4px_14px_rgba(0,0,0,0.4),0_2px_8px_rgba(132,204,22,0.35),0_0_20px_rgba(132,204,22,0.25)] hover:from-[#b5f146] hover:via-brand-accent-light hover:to-[#4d7c0f] hover:-translate-y-[1px] active:translate-y-[1px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_6px_rgba(0,0,0,0.3)] transition-all duration-300"
+      >
+        Request Your Free Audit
+      </a>
+      <p class="text-white/70 text-sm mt-6">
+        Want the full every-page diagnosis instead? See the <a href="/pricing/" class="text-brand-accent hover:text-white underline decoration-brand-accent/30">Website Rescue Report</a> or our <a href="/services/" class="text-brand-accent hover:text-white underline decoration-brand-accent/30">all services</a>.
+      </p>
+    </div>
+  </section>
+
+</BaseLayout>
