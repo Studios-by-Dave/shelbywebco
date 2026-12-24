@@ -1,44 +1,207 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PixieDust from '../../components/PixieDust.jsx';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faqItems = [
+  {
+    question: 'What is a Profit Analytics Dashboard?',
+    answer: 'It is one simple screen that shows what came in, what went out, and what you actually kept — job by job and month by month. Instead of digging through spreadsheets or a shoebox of receipts at month-end, you open the dashboard and see your revenue, your costs, and your margins in plain numbers.'
+  },
+  {
+    question: 'Do I need new accounting software to use it?',
+    answer: 'Not necessarily. In the free audit we look at how you track money today — invoices, a spreadsheet, accounting software, or a mix — and tell you exactly what the dashboard would pull from. The goal is to work with what you have, not redo your whole bookkeeping.'
+  },
+  {
+    question: 'Where do the numbers come from?',
+    answer: 'From your day-to-day records: what you charged, what each job cost, and what you spent to get the work. The dashboard puts revenue next to cost so you can see margins and trends over time, instead of guessing whether a busy month was actually a profitable one.'
+  },
+  {
+    question: 'Can it show which marketing or job types make money?',
+    answer: 'That is one of the main reasons contractors ask for it. When revenue and costs are tracked side by side, you can see which kinds of jobs carry the best margins and which leads or ads actually turn into profitable work — so you stop spending on what merely looks busy.'
+  },
+  {
+    question: 'How much does it cost?',
+    answer: 'Profit Analytics Dashboard is quoted based on your setup and reporting needs. Ask us about it and we will confirm the exact pricing before anything starts — no surprise invoices.'
+  },
+  {
+    question: 'How do we start?',
+    answer: 'With the free SEO audit. We look at how leads, jobs, and money flow through your business today, and show you where you are guessing instead of knowing.'
+  }
+];
 ---
 
-<BaseLayout 
+<BaseLayout
   bgVariant="blue"
-  title="Profit Analytics Dashboard in Shelby, NC from $597"
-  description="Monthly revenue vs cost breakdown and margin trends for your remodeling business."
+  title="Profit Analytics Dashboard — Know Which Jobs Make Money | Shelby Web Co"
+  description="See revenue next to cost, margin trends, and ROI for your remodeling business in one dashboard. Profit Analytics Dashboard from Shelby Web Co in Shelby, NC."
 >
 
-  <!-- Hero Section -->
-  <section class="py-10 lg:py-16 px-4 relative overflow-hidden" data-animate>
-    <div class="max-w-4xl mx-auto text-center relative z-10">
+  <!-- Hero -->
+  <section class="py-10 lg:py-16 px-4" data-animate>
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-brand-accent text-sm uppercase tracking-widest mb-4">✦ Profit Analytics Dashboard</p>
       <div class="relative inline-block">
-        <PixieDust client:load side="right" />
-        <h1 class="font-heading text-[3.6rem] md:text-[4.4rem] lg:text-[4.8rem] font-bold text-white mb-4 leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.15)]">
-          Profit Analytics Dashboard
+        <PixieDust client:load />
+        <h1 class="font-heading text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
+          Know Which Jobs <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-blue-light to-brand-accent">Actually Make Money</span>
         </h1>
       </div>
-      <p class="text-lg md:text-xl text-white mb-8">Revenue vs cost breakdown, margin trends, and ROI calculator so you always know what is working.</p>
-    </div>
-  </section>
-
-  <!-- Key Features -->
-  <section class="py-20 px-4 border-y border-white/10">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-16">
-        <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-6">What You Get</h2>
-        <p class="text-white/90 text-base">Real-time performance tracking and margin reports every month.</p>
+      <p class="text-lg md:text-xl text-white max-w-3xl mx-auto mb-6">
+        You finished jobs all month and the calendar looks great. But if someone asked which jobs made you money, which ones barely broke even, and which ads brought in the profitable work — you would be guessing.
+      </p>
+      <p class="text-base md:text-lg text-white/80 max-w-3xl mx-auto mb-8">
+        A Profit Analytics Dashboard puts your revenue right next to your costs, so you can see your margins at a glance. No month-end spreadsheet archaeology, no gut feelings about pricing — just clear numbers that show what is working and what is quietly costing you.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/promotions/free-seo-audit/"
+          class="cta-glow-shine inline-block bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] text-black px-8 py-3 rounded-xl font-bold border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-2px_6px_rgba(0,0,0,0.25),0_4px_14px_rgba(0,0,0,0.4),0_2px_8px_rgba(132,204,22,0.35),0_0_20px_rgba(132,204,22,0.25)] hover:from-[#b5f146] hover:via-brand-accent-light hover:to-[#4d7c0f] hover:-translate-y-[1px] active:translate-y-[1px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_6px_rgba(0,0,0,0.3)] transition-all duration-300"
+        >
+          Start With the Free Audit
+        </a>
+        <a
+          href="/contact/?service=profit-analytics-dashboard"
+          class="inline-block px-8 py-3 rounded-xl font-bold text-white border border-white/20 bg-white/[0.04] hover:bg-white/[0.08] hover:-translate-y-[1px] transition-all duration-300"
+        >
+          Ask About the Dashboard
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="py-12 px-4">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="font-heading text-2xl md:text-3xl font-bold text-white mb-4">View Your Dashboard</h2>
-      <a href="/contact/?service=profit-analytics-dashboard" class="cta-glow-shine inline-block bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] text-black px-8 py-3 rounded-xl font-bold hover:bg-brand-accent-light transition-all duration-300">
-        Open Dashboard
-      </a>
+  <!-- Signs You Need This -->
+  <section class="py-16 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-10 text-center">Guessing About Profit Is Costing You If...</h2>
+      <div class="space-y-4">
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> You were busy all month, but your bank account does not show it — and you cannot tell which jobs ate the profit.</p>
+        </div>
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> Pricing feels like a gut call. You bid what "sounds right" and hope there is enough left when the job is done.</p>
+        </div>
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> You spend on ads or lead services without knowing which ones turn into profitable jobs — and which just turn into busywork.</p>
+        </div>
+        <div class="bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <p class="text-white/90"><span class="text-brand-accent font-bold">✦</span> Month-end means digging through spreadsheets and receipts for hours, and the picture still is not clear.</p>
+        </div>
+      </div>
     </div>
   </section>
+
+  <!-- How It Works -->
+  <section class="py-16 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-12 text-center">How the Profit Analytics Dashboard Works</h2>
+      <div class="space-y-8">
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">1</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Your Numbers Come In From the Jobs You Already Run</h3>
+            <p class="text-white">What you charged, what each job cost, and what you spent getting the work. The dashboard works from the records you already keep, scoped to your setup in the free audit.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">2</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Revenue Sits Right Next to Cost</h3>
+            <p class="text-white">No more adding it up by hand. Money in and money out show up side by side, so what is left over is obvious at a glance.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">3</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Margins Show Up Job by Job</h3>
+            <p class="text-white">See which jobs carried their weight and which ones came in thin — before you quote the next one the same way.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">4</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Trends Build Over Time</h3>
+            <p class="text-white">Month over month, the dashboard shows whether your margins are climbing or slipping — not just whether the schedule stayed full.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">5</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">You See What Your Marketing Actually Earns</h3>
+            <p class="text-white">When leads and ad spend are tracked against the jobs they bring in, you can tell which marketing pays for itself — and which to stop feeding.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-br from-lime-400 to-lime-600 shadow-[0_0_15px_rgba(132,204,22,0.3)] text-brand-darkest font-bold">6</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">You Make Calls on Numbers, Not Hunches</h3>
+            <p class="text-white">Price the next job with your real margins behind you, double down on the work and leads that pay, and quiet the ones that do not.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's Included -->
+  <section class="py-16 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="font-heading text-section-heading md:text-section-heading-md font-bold text-white mb-4">What You Get</h2>
+        <p class="text-white max-w-2xl mx-auto">One clear view of revenue, cost, and margin — scoped to your records and setup in the free audit.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">Revenue vs. Cost Breakdown</h3>
+          <p class="text-white/90">Money in next to money out, organized so you can see at a glance what each job brought in and what it took to do it.</p>
+        </div>
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">Margin Trends</h3>
+          <p class="text-white/90">Are your margins improving or drifting? Month-by-month trends show the direction, so small leaks get caught early.</p>
+        </div>
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">ROI Reporting</h3>
+          <p class="text-white/90">See what your ads and lead services actually return in profitable jobs, and put your next dollar where it earns.</p>
+        </div>
+        <div class="bg-white/[0.04] p-8 rounded-2xl border border-white/10 hover:border-brand-accent/40 hover:bg-white/[0.07] transition-all">
+          <h3 class="text-xl font-bold text-white mb-3">Exportable Monthly Reports</h3>
+          <p class="text-white/90">Clean reports you can pull any time — for your own decisions, your bookkeeper, or your tax records — without rebuilding a spreadsheet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FaqSection items={faqItems} />
+
+  <!-- CTA -->
+  <section class="py-16 px-4">
+    <div class="max-w-3xl mx-auto rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-10 text-center">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-white mb-4">Do You Know Your Margins — or Guess Them?</h2>
+      <p class="text-lg text-white/90 mb-8 max-w-xl mx-auto">
+        Start with the free audit. We look at how jobs, costs, and leads flow through your business today — free for local businesses, no obligation.
+      </p>
+      <a
+        href="/promotions/free-seo-audit/"
+        class="cta-glow-shine inline-block bg-gradient-to-b from-[#a3e635] via-brand-accent to-[#65a30d] text-black px-8 py-3 rounded-xl font-bold border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-2px_6px_rgba(0,0,0,0.25),0_4px_14px_rgba(0,0,0,0.4),0_2px_8px_rgba(132,204,22,0.35),0_0_20px_rgba(132,204,22,0.25)] hover:from-[#b5f146] hover:via-brand-accent-light hover:to-[#4d7c0f] hover:-translate-y-[1px] active:translate-y-[1px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_6px_rgba(0,0,0,0.3)] transition-all duration-300"
+      >
+        Request Your Free Audit
+      </a>
+      <p class="text-white/70 text-sm mt-6">
+        Want the full every-page diagnosis instead? See the <a href="/pricing/" class="text-brand-accent hover:text-white underline decoration-brand-accent/30">Website Rescue Report</a> or our <a href="/services/" class="text-brand-accent hover:text-white underline decoration-brand-accent/30">all services</a>.
+      </p>
+    </div>
+  </section>
+
 </BaseLayout>

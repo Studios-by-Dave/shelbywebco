@@ -3,8 +3,13 @@
 Handoff for the next session. Read this first; it is the current source of truth. `docs/project-status.md` is older background detail (pricing history, shipped work, docs map) — useful, but stale on pricing.
 
 ## Current git state
-- **Last pushed commit:** `7ce496b Add Growth Infrastructure services, security practices, and new service pages` (pushed to `main`; earlier `3ac767b` flattened setup pricing).
-- **Working tree:** clean except this `AGENTS.md` edit (uncommitted after this handoff rewrite) and unrelated untracked files that must NOT be staged:
+- **Last pushed commit:** `2ff557c Flesh out Smart Booking Systems service page; update handoff` (pushed to `main`; earlier `7ce496b` added Growth Infrastructure services, security, and new service pages; `3ac767b` flattened setup pricing).
+- **Uncommitted tracked changes (not yet pushed):**
+  - `src/components/DesktopNav.jsx` — `font-syne` → `font-body` on the desktop nav wrapper (reverts the nav font to Inter to match the overall body font; undo of the `c359e3f` change).
+  - `src/components/MobileNav.jsx` — `font-syne` → `font-body` on the mobile menu overlay.
+  - `AGENTS.md` — this rewrite.
+  - (A lime-green recolor of the two Services dropdown links was tried and fully reverted; no net diff there.)
+- **Untracked files that must NOT be staged:**
   - `.taste-skill/`
   - `assets/90-Day SEO Guarantee Infographic.png`
   - `assets/Lead Follow-Up Automation Infographic.png`
@@ -12,33 +17,33 @@ Handoff for the next session. Read this first; it is the current source of truth
   - `assets/sweb-signuature-1.jpg`
   - `src/build-prompt-service-card.md`
   - `src/design-specs/`
-- Exception: the two new service pages DO import committed assets — `assets/Missed Call Back_ Grow Remodeling Leads.png` and `assets/Reputation Management Success Flow.png` are already tracked via `7ce496b`.
+- Exception: two service pages DO import committed assets — `assets/Missed Call Back_ Grow Remodeling Leads.png` and `assets/Reputation Management Success Flow.png` are already tracked via `7ce496b`.
 
 ## Build & Push Authorization
 - **DO NOT run builds (`npm run build`, `astro build`, etc.) or push/commit to any repo unless the user explicitly says to.**
-- Make code edits freely; hold builds/pushes until the user gives the go-ahead ("build it", "push to the repo", "commit this").
+- Making code edits is fine; hold builds/pushes until the user gives the go-ahead ("build it", "push to the repo", "commit this").
 - When a push is authorized: **stage only intended source/config files.** Never stage the unrelated untracked files listed above.
 - Before committing: `npx astro check --no-sync` (expect 0 errors) and `npx eslint <changed files>`. ESLint has ~14 pre-existing errors elsewhere (e.g. unused `ProjectPopup` import in `src/pages/index.astro`) — don't chase them.
 - **Shell quoting gotcha:** use single quotes for `git commit -m` messages containing `$` (a `$597` in double quotes got mangled into `97`).
 - **Frontmatter gotcha:** new `.astro` pages must have the closing `---` after imports; missing it produces confusing "Unexpected token" errors on the first HTML comment. Also verify edits to `src/pages/services/index.astro` carefully — an earlier large insertion duplicated closing bands/tags and caused `Closing tag '</div>' has no matching opening tag`; using targeted `edit` calls avoided it.
 
-## Recent work — Contractor Growth Infrastructure (shipped in `7ce496b`)
+## Recent work (this session)
+- **Smart Booking Systems page completed** (pushed in `2ff557c`): `src/pages/services/smart-booking-systems.astro` replaced the placeholder with a full page following the Missed Call Back / Reputation Management layout:
+  - Hero: "Let Homeowners Book a Walk-Through — Without the Phone Tag" (eyebrow "✦ Smart Booking Systems", PixieDust, dual CTAs → Free Audit + `/contact/?service=smart-booking-systems`).
+  - 4 pain-point cards ("Booking Is Costing You Jobs If..."), 6-step "How Smart Booking Systems Work", 4 "What You Get" cards (Online Self-Scheduling, Real Calendar Sync, Lead Details Up Front, Confirmations & Reminders), 6-question `FaqSection`, bottom CTA card.
+  - No infographic image and no JSON-LD block. Pricing FAQ uses "quoted based on your setup" wording — the proposed $597 + $297/mo placeholder was deliberately **not** committed.
+  - `astro check --no-sync` 0 errors; ESLint clean.
+- **Uncommitted nav font fix**: `DesktopNav.jsx` and `MobileNav.jsx` now use `font-body` (Inter) instead of `font-syne` so nav links match the site's body font. ESLint clean on both; awaiting user's push go-ahead.
+
+## Prior work — Contractor Growth Infrastructure (`7ce496b`)
 New service category: **"Contractor Growth Infrastructure"**, header renamed to **"Services & Growth Infrastructure"**.
 
-Shipped:
 - `src/pages/services/index.astro`
   - Title → "Services & Growth Infrastructure"; description updated to core services + growth infrastructure.
   - `sr-only` heading updated; grid bumped `lg:grid-cols-4` → `lg:grid-cols-5`.
   - Added 3 cards **inside** the grid after Custom Software & SaaS: Smart Booking Systems (`/services/smart-booking-systems/`), Profit Analytics Dashboard (`/services/profit-analytics-dashboard/`), AI Business Assistant (Jarvis) (`/services/ai-jarvis/`).
-- New pages:
-  - `src/pages/services/smart-booking-systems.astro` — **complete page** (hero, 4 pain-point cards, 6-step how-it-works, 4 feature cards, 6-question `FaqSection`, CTA; no infographic, no JSON-LD). Pricing FAQ uses "quoted" wording — placeholder $597 + $297/mo not committed.
-  - `src/pages/services/profit-analytics-dashboard.astro` — **minimal placeholder**, hero/stub only.
-  - `src/pages/services/ai-jarvis.astro` — **minimal placeholder**, hero/stub only.
-  - `src/pages/services/security-and-payments.astro` — **complete page** (hero, 4 reasoning cards, "what we do cover" list, 4-question `FaqSection`, CTA). Not linked from anywhere yet.
-  - `src/pages/services/missed-call-text-back.astro` — full page (~219 lines).
-  - `src/pages/services/reputation-management.astro` — full page (~219 lines).
+- New pages: smart-booking-systems (now complete), profit-analytics-dashboard (**placeholder**), ai-jarvis (**placeholder**), security-and-payments (**complete**, unlinked), missed-call-text-back (full), reputation-management (full).
 - Updated: `src/pages/contact.astro`, `src/pages/services/custom-software-saas.astro`, `public/llms.txt` (added Missed Call Text Back + Reviews & Reputation Management links only).
-- Verified: `astro check --no-sync` 0 errors/0 warnings; Astro compiler 0 diagnostics on edited pages; build green on user's side.
 
 ### Security & payments framing (final copy)
 - Shelby Web deliberately does **not** integrate payment systems; payment processing stays with the client's own PCI-compliant checkout.
@@ -68,6 +73,9 @@ Other pricing still live:
 ## Design / UI state
 - **Dark charcoal card fill (pushed, `a488476`)**: homepage cards use `#1c1d26` solid fill (hover `#232430`). Applied to homepage symptom/service/offer/industry/Found-Trusted-Hired/phone CTA/badge strip/90-Day SEO Guarantee badge. Services index cards use gradient shells `bg-[linear-gradient(165deg,#272a31_0%,#1a1c22_38%,#131418_75%,#0f1014_100%)]` with `border-white/10`, hover `border-brand-accent/60 bg-white/[0.07] -translate-y-2`; new growth cards match that pattern. **Not yet applied** to other pages (pricing, etc.) — ask before doing it.
 - New page icons for the 3 growth cards use `from-lime-400 to-lime-600` tiles with `text-brand-darkest`; card bullets/copy use `text-[1.07rem]`.
+- **Nav fonts:** desktop nav wrapper (`DesktopNav.jsx`) and mobile menu overlay (`MobileNav.jsx`) use `font-body` (Inter) after the uncommitted fix; previously `font-syne`. Services dropdown's "View All Services →" (`text-brand-blue`) and "Website Setup — $597" (`text-brand-blue-light`) links are blue and stay that way (lime attempt was reverted). "Blog" link uses `font-poofy`; mobile menu uses `mobile-nav-subtle-italic`.
+- **Font tokens** (`src/styles/global.css` `@theme`): `--font-heading` Playfair Display, `--font-body` Inter, `--font-nav` Montserrat, `--font-syne` Syne, `--font-poofy` Fredoka, `--font-ink` Great Vibes.
+- **Page layout pattern for full growth/service pages** (use `smart-booking-systems.astro` or `reputation-management.astro` as template): Hero (eyebrow `✦`, PixieDust, gradient text span, two paragraphs, dual CTA buttons) → optional infographic → 4 pain-point cards (`bg-white/[0.04] rounded-2xl border border-white/10 p-5 md:p-6`, lime `✦` bullet) → "How It Works" numbered steps (lime gradient circles `from-lime-400 to-lime-600`) → 4 "What You Get" cards → `<FaqSection items={faqItems} />` with local `faqItems` array → bottom CTA card with Free Audit button and Website Rescue Report / all services links.
 
 ## Positioning
 Core idea: **Website Rescue** — fix websites that don't work (visibility, credibility, leads); new builds are secondary. Hierarchy: fixes first, design/build second. Rescue ≠ SEO — only the "Found" pillar is SEO; "Trusted" is design/content, "Hired" is conversion. Don't rebrand to "SEO rescue." Primary audience: kitchen/bath/home remodelers priced out of $1,500+/mo agencies; other local service industries secondary. Growth Infrastructure services are **parallel standalone offerings**, not sub-services of SEO.
