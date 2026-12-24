@@ -2,24 +2,59 @@
 
 Handoff for the next session. Read this first; it is the current source of truth. `docs/project-status.md` is older background detail (pricing history, shipped work, docs map) — useful, but stale on pricing.
 
-## Current git state (uncommitted)
-Working tree has **4 modified files, not committed/pushed**:
-- `AGENTS.md` — this handoff file
-- `public/llms.txt` — flattened to $597 setup at every level
-- `src/pages/blog/website-cost-shelby-nc-2026.astro` — flattened to $597 setup
-- `src/pages/blog/why-monthly-website-plans-shelby-nc.astro` — flattened to $597 setup
-
-Last pushed commit: `3ac767b Flatten setup pricing to $597 at every level`.
+## Current git state
+- **Last pushed commit:** `7ce496b Add Growth Infrastructure services, security practices, and new service pages` (pushed to `main`; earlier `3ac767b` flattened setup pricing).
+- **Working tree:** clean except this `AGENTS.md` edit (uncommitted after this handoff rewrite) and unrelated untracked files that must NOT be staged:
+  - `.taste-skill/`
+  - `assets/90-Day SEO Guarantee Infographic.png`
+  - `assets/Lead Follow-Up Automation Infographic.png`
+  - `assets/get-kong-screenshot-1.jpg`
+  - `assets/sweb-signuature-1.jpg`
+  - `src/build-prompt-service-card.md`
+  - `src/design-specs/`
+- Exception: the two new service pages DO import committed assets — `assets/Missed Call Back_ Grow Remodeling Leads.png` and `assets/Reputation Management Success Flow.png` are already tracked via `7ce496b`.
 
 ## Build & Push Authorization
 - **DO NOT run builds (`npm run build`, `astro build`, etc.) or push/commit to any repo unless the user explicitly says to.**
 - Make code edits freely; hold builds/pushes until the user gives the go-ahead ("build it", "push to the repo", "commit this").
-- When a push is authorized: **stage only intended source/config files.** Omit unrelated untracked assets: `assets/20260421_225858.mp4`, `assets/Elderly couple climbing in fierce weather.png`, `assets/NewBadges25.png`, `assets/fountain_1.jpg`, top-level `assets/logo_35.jpg`, and any replacement bus-card image supplied later.
-- Before committing: `npx astro check --no-sync` (expect 0 errors) and `npx eslint <changed files>`. ESLint has ~14 pre-existing errors elsewhere (e.g. unused `ProjectPopup` import in `index.astro`) — don't chase them.
+- When a push is authorized: **stage only intended source/config files.** Never stage the unrelated untracked files listed above.
+- Before committing: `npx astro check --no-sync` (expect 0 errors) and `npx eslint <changed files>`. ESLint has ~14 pre-existing errors elsewhere (e.g. unused `ProjectPopup` import in `src/pages/index.astro`) — don't chase them.
 - **Shell quoting gotcha:** use single quotes for `git commit -m` messages containing `$` (a `$597` in double quotes got mangled into `97`).
+- **Frontmatter gotcha:** new `.astro` pages must have the closing `---` after imports; missing it produces confusing "Unexpected token" errors on the first HTML comment. Also verify edits to `src/pages/services/index.astro` carefully — an earlier large insertion duplicated closing bands/tags and caused `Closing tag '</div>' has no matching opening tag`; using targeted `edit` calls avoided it.
 
-## Pricing — current (flattened)
-**Setup is $597 one time, at every level** — existing-site rescue OR a new website, Core through Ultra. The old build-setup ranges (Plus $998–$1,498, Ultra $1,798–$2,498) are **gone**.
+## Recent work — Contractor Growth Infrastructure (shipped in `7ce496b`)
+New service category: **"Contractor Growth Infrastructure"**, header renamed to **"Services & Growth Infrastructure"**.
+
+Shipped:
+- `src/pages/services/index.astro`
+  - Title → "Services & Growth Infrastructure"; description updated to core services + growth infrastructure.
+  - `sr-only` heading updated; grid bumped `lg:grid-cols-4` → `lg:grid-cols-5`.
+  - Added 3 cards **inside** the grid after Custom Software & SaaS: Smart Booking Systems (`/services/smart-booking-systems/`), Profit Analytics Dashboard (`/services/profit-analytics-dashboard/`), AI Business Assistant (Jarvis) (`/services/ai-jarvis/`).
+- New pages:
+  - `src/pages/services/smart-booking-systems.astro` — **complete page** (hero, 4 pain-point cards, 6-step how-it-works, 4 feature cards, 6-question `FaqSection`, CTA; no infographic, no JSON-LD). Pricing FAQ uses "quoted" wording — placeholder $597 + $297/mo not committed.
+  - `src/pages/services/profit-analytics-dashboard.astro` — **minimal placeholder**, hero/stub only.
+  - `src/pages/services/ai-jarvis.astro` — **minimal placeholder**, hero/stub only.
+  - `src/pages/services/security-and-payments.astro` — **complete page** (hero, 4 reasoning cards, "what we do cover" list, 4-question `FaqSection`, CTA). Not linked from anywhere yet.
+  - `src/pages/services/missed-call-text-back.astro` — full page (~219 lines).
+  - `src/pages/services/reputation-management.astro` — full page (~219 lines).
+- Updated: `src/pages/contact.astro`, `src/pages/services/custom-software-saas.astro`, `public/llms.txt` (added Missed Call Text Back + Reviews & Reputation Management links only).
+- Verified: `astro check --no-sync` 0 errors/0 warnings; Astro compiler 0 diagnostics on edited pages; build green on user's side.
+
+### Security & payments framing (final copy)
+- Shelby Web deliberately does **not** integrate payment systems; payment processing stays with the client's own PCI-compliant checkout.
+- Framed as a **global/worldwide industry shift** following the surge in cyber-attacks and data-breach incidents (reduced attack surface, lower compliance burden, client-controlled checkout) — explicitly **not** a Shelby Web Co-specific incident.
+- What we do cover: SSL/HTTPS, automated backups, security monitoring + updates, external security scorecard in the Website Rescue Report (explicitly "not a penetration test").
+
+### Growth pricing (proposed, NOT implemented/confirmed)
+Placeholders proposed earlier — do not treat as live until user approves:
+- Smart Booking Systems: $597 setup + $297/month
+- Profit Analytics Dashboard: $597 setup + $597/month (Most Popular placeholder)
+- AI Business Assistant "Jarvis": $597 setup + $797/month
+
+`src/components/GrowthPlanPricingSection.astro` currently only has `tiers` (website) and `seoTiers` (SEO); no growth tiers yet. `src/pages/pricing.astro` / `PricingFaqBoard.astro` also not updated.
+
+## Pricing — current (flattened, pushed)
+**Setup is $597 one time, at every level** — existing-site rescue OR a new website, Core through Ultra. Old build-setup ranges are gone.
 
 Ladder: **Free SEO Audit $0 → Website Rescue Report $197 (credited toward fixes within 60 days) → $597 setup → monthly Core $297 / Plus $597 / Ultra $797** — month-to-month, cancel with 30 days' written notice.
 
@@ -28,24 +63,27 @@ Other pricing still live:
 - Site-only Care Plan: $597 setup + $149/month.
 - No separate fix packages. Old `/services/full-rescue/` URL serves "Website Setup" copy so links keep working.
 
-**Public copy flatten:** DONE in working tree for `src/` and `public/` (the 3 content files above). Verified by grep earlier: no old ranges remain in `src/` or `public/`. These edits are **not committed**.
-
 **Docs flatten still unfinished** (internal, no client impact): old ranges remain in `docs/project-status.md`, `docs/marketing-strategy-compressed.md`, `docs/service-menu-pricing.md`, `docs/build-prompt-1-pricing-remodeler-positioning.md`, `docs/content-seo-plan-nov2026.md`.
 
 ## Design / UI state
-- **Dark charcoal card fill (pushed, `a488476`)**: homepage cards use `#1c1d26` solid fill (hover `#232430`), replacing glass `bg-white/[0.04]` / `bg-white/5` / `bg-white/[0.07]`. Text stays light. Applied to homepage symptom/service/offer/industry/Found-Trusted-Hired/phone CTA/badge strip/90-Day SEO Guarantee badge. **Not yet applied** to other pages (pricing, services, etc.) — ask before doing it.
+- **Dark charcoal card fill (pushed, `a488476`)**: homepage cards use `#1c1d26` solid fill (hover `#232430`). Applied to homepage symptom/service/offer/industry/Found-Trusted-Hired/phone CTA/badge strip/90-Day SEO Guarantee badge. Services index cards use gradient shells `bg-[linear-gradient(165deg,#272a31_0%,#1a1c22_38%,#131418_75%,#0f1014_100%)]` with `border-white/10`, hover `border-brand-accent/60 bg-white/[0.07] -translate-y-2`; new growth cards match that pattern. **Not yet applied** to other pages (pricing, etc.) — ask before doing it.
+- New page icons for the 3 growth cards use `from-lime-400 to-lime-600` tiles with `text-brand-darkest`; card bullets/copy use `text-[1.07rem]`.
 
 ## Positioning
-Core idea: **Website Rescue** — fix websites that don't work (visibility, credibility, leads); new builds are secondary. Hierarchy: fixes first, design/build second. Rescue ≠ SEO — only the "Found" pillar is SEO; "Trusted" is design/content, "Hired" is conversion. Don't rebrand to "SEO rescue." Primary audience: kitchen/bath/home remodelers priced out of $1,500+/mo agencies; other local service industries secondary.
+Core idea: **Website Rescue** — fix websites that don't work (visibility, credibility, leads); new builds are secondary. Hierarchy: fixes first, design/build second. Rescue ≠ SEO — only the "Found" pillar is SEO; "Trusted" is design/content, "Hired" is conversion. Don't rebrand to "SEO rescue." Primary audience: kitchen/bath/home remodelers priced out of $1,500+/mo agencies; other local service industries secondary. Growth Infrastructure services are **parallel standalone offerings**, not sub-services of SEO.
 
 ## Open items / next up
-1. **IN PROGRESS: font too small on `/blog/website-cost-shelby-nc-2026/`** (dev server was at localhost:4321). Diagnosis: page uses `prose prose-2xl` (bare `<p>` ~24px fine), but most visible body copy is explicitly `text-sm` (14px) — 5 card paragraphs, 5 table cells, and closing para. Other blog pages use `prose-lg`. Fix not made; user paused mid-task.
-2. **Commit/push the 4 modified files** when authorized (stage only those intended files; follow asset exclusion rules).
-3. `/services/seo/` FAQ *"What are your SEO pricing tiers?"* says "$597 setup one time" — verify it reads right now that setup is universally flat.
-4. `/services/seo/` has a stray `<h3>Built for Core</h3>` under the STRAT section (means core SEO work, not a plan) — left as-is.
-5. Content pages still build-first: `/services/` index, `/about/`, `/about/how-we-work/` — need rescue-first rewrite.
-6. Docs still contain old pricing ranges (see list above) — update when convenient; internal only.
-7. Lead-gen actions tracked in `docs/lead-gen-tracker.md`.
+1. **Flesh out the remaining two growth pages** (`profit-analytics-dashboard`, `ai-jarvis`): still placeholders. Need full feature sections, FAQ section, pricing/CTA wiring, cross-links. Use `smart-booking-systems.astro` as the template. User wants plain contractor language — "AI Office Manager" / "24/7 AI Receptionist" for Jarvis, avoid tech jargon.
+2. **Link `/services/security-and-payments/`** from `/services/` and/or footer/nav; currently unlinked.
+3. **Add growth pages + security page to `public/llms.txt`** (only missed-call and reputation links were added).
+4. **Growth pricing**: get user confirmation on the placeholder rates above, then implement tiers in `GrowthPlanPricingSection.astro` / `PricingFaqBoard.astro` / `pricing.astro` if desired.
+5. Carried over from earlier sessions (status unverified):
+   - Font too small on `/blog/website-cost-shelby-nc-2026/`: most visible body copy uses explicit `text-sm` (14px) vs `prose-lg` on other blog pages; fix not confirmed made.
+   - `/services/seo/` FAQ "What are your SEO pricing tiers?" — verify it now reads "$597 setup one time".
+   - `/services/seo/` stray `<h3>Built for Core</h3>` under STRAT section (means core SEO work, not a plan).
+   - Content pages still build-first: `/services/`, `/about/`, `/about/how-we-work/` — need rescue-first rewrite.
+   - Docs still contain old pricing ranges (list above) — update when convenient.
+   - Lead-gen actions tracked in `docs/lead-gen-tracker.md`.
 
 ## Design conventions (pricing UI)
 - Card shell: `bg-white/[0.04] backdrop-blur-xl border-white/15 rounded-2xl p-6` + `shadow-[inset_0_1px_1px_rgba(255,255,255,0.10),_0_20px_40px_rgba(8,9,15,0.45)]`. Featured/ribbon: `border-[#f3db70]/50 bg-white/[0.07] z-10` + gold ribbon at `-top-3`.
@@ -60,9 +98,10 @@ Core idea: **Website Rescue** — fix websites that don't work (visibility, cred
 - Prefer proposing options with a recommendation when the user asks "what do you think?" — but correct factual misunderstandings directly.
 
 ## Tech notes
-- Astro static site; git push → Vercel auto-deploy. Build: `npm run build`. Check: `npx astro check --no-sync`.
-- **npm overrides** (in `package.json`): `glob`, `minimatch`, `path-to-regexp`, `postcss-selector-parser`, `tar`, plus `css-select@7.0.0` + `css-what@8.1.0` to clear the css-what advisories (svgo still pins the vulnerable majors). Verified in a scratch copy: `npm audit` 0 vulns and a clean build; revisit when svgo bumps css-what itself.
+- Astro static site; git push → Vercel auto-deploy. Build: `npm run build`. Check: `npx astro check --no-sync` (run from repo root).
+- **npm overrides** (in `package.json`): `glob`, `minimatch`, `path-to-regexp`, `postcss-selector-parser`, `tar`, plus `css-select@7.0.0` + `css-what@8.1.0` to clear the css-what advisories. Verified in a scratch copy: `npm audit` 0 vulns and a clean build.
 - Design: Tailwind, dark bg (`#08090f`-ish), brand accent lime (`brand-accent`), `font-heading`.
-- FAQ patterns: homepage uses `FaqSection.astro` (items array + JSON schema); pricing uses `PricingFaqBoard.astro` (grouped accordions); geo/blog pages embed JSON-LD directly.
+- FAQ patterns: homepage uses `FaqSection.astro` (items array + JSON schema); pricing uses `PricingFaqBoard.astro` (grouped accordions); geo/blog pages embed JSON-LD directly. `security-and-payments.astro` uses `FaqSection` with a local `faqItems` array.
 - Nav components: `src/components/DesktopNav.jsx`, `MobileNav.jsx`, `Footer.astro` — hold "Website Setup — $597" links.
 - Key pricing/data files: `src/components/GrowthPlanPricingSection.astro` (`tiers`/`seoTiers`), `src/components/PricingFaqBoard.astro`, `src/pages/pricing.astro`.
+- `src/pages/services/index.astro` currently has a duplicate `bgVariant="blue"` prop on `<BaseLayout>` (harmless, pre-existing in the restored file) — leave unless touching that block.
